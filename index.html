@@ -1023,7 +1023,6 @@ function parentMsg(p){const L=[],y=p.sd?' '+p.sd.getFullYear():'';
 
 /* --- photo gallery --- */
 const GAL=[
- ['novamun','v','NOVA MUN 2026 · Алматы','NOVA MUN 2026 · Almaty'],
  ['hmundubai','f','Harvard Model UN · Дубай','Harvard Model UN · Dubai'],
  ['cambridge','','Кембридж · King’s College','Cambridge · King’s College'],
  ['princeton','','Принстонский университет','Princeton University'],
@@ -1043,7 +1042,7 @@ const GAL=[
  ['tower','','Лондон · Тауэр','London · Tower of London'],
  ['hkstars','','Гонконг · Аллея звёзд','Hong Kong · Avenue of Stars'],
  ['ala2','','Аэропорт Алматы · вылет группы','Almaty airport · group departure']];
-const GSHOW=5;let GM=null;
+const GSHOW=4;let GM=null;
 function galInit(){const g=$('#gal');if(!g)return;
  g.innerHTML=GAL.map(([k,c,r,e,op],i)=>{const cap=tt(r,e),cls='gi'+(c?' '+c:'')+(i>=GSHOW?' x':''),st=op?` style="object-position:${op}"`:'';
   const m=c==='v'?`<video src="photos/${k}.mp4" poster="photos/${k}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="gvb">▶ ${tt('Видео','Video')}</span>`:`<img src="photos/${k}_t.jpg" alt="${esc(cap)}" loading="lazy" decoding="async"${st}>`;
