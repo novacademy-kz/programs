@@ -538,32 +538,22 @@ h1,h2,h3,.dsp{font-family:Nunito,Onest,sans-serif;font-weight:800;letter-spacing
 .own2 .ownk{background:#111114}
 .badge.priv{background:#0d1330d9!important;color:#fff!important}
 .p.priv{color:var(--mut);font-weight:600}
-/* v18: departures board between winter and spring */
-.fboard{margin:4px 0 22px;background:#0b1024;border-radius:22px;padding:16px 18px 10px;color:#e8ecff;box-shadow:0 18px 30px -22px #0b1024;font-variant-numeric:tabular-nums}
-.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 2px 10px}
-.fh b{font:800 16px/1.2 Nunito,sans-serif;color:#ffd166;letter-spacing:.02em}
-.fh span{font-size:13px;color:#9aa3c7}
-.fcols,.fr{display:grid;grid-template-columns:70px 108px 120px minmax(0,1fr) 110px 150px;gap:10px;align-items:center}
-.fcols{padding:0 10px 6px;font-size:11px;color:#7b84ad;border-bottom:1px solid #ffffff14}
-.frs{max-height:330px;overflow-y:auto}
-.fr{all:unset;display:grid;grid-template-columns:70px 108px 120px minmax(0,1fr) 110px 150px;gap:10px;align-items:center;box-sizing:border-box;width:100%;cursor:pointer;padding:9px 10px;border-bottom:1px solid #ffffff0d;font-size:14px;border-radius:10px}
-.fr:hover{background:#ffffff0d}
-.fr:focus-visible{outline:2px solid #ffd166;outline-offset:-2px}
-.fr .ft,.fr .fc{font-weight:700;color:#fff;letter-spacing:.03em}
-.fr .fc{color:#ffd166}
-.fr .fd{color:#aab3dd}
-.fr .fp{font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fr .fl{color:#aab3dd}
-.fs{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.fs i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.fs.hot{background:#16a34a26;color:#4ade80}.fs.hot i{animation:tpulse 1.6s ease-in-out infinite}
-.fs.open{background:#ffffff14;color:#cfd6ff}
-.fs.early{background:#ffd16626;color:#ffd166}
-@keyframes tpulse{0%,100%{opacity:1}50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.fs.hot i{animation:none}}
-@media(max-width:760px){.fcols{display:none}.fboard .fr{grid-template-columns:74px 1fr auto;grid-template-areas:"t p s" "c d l";gap:2px 10px;padding:10px 6px}.fr .ft{grid-area:t}.fr .fp{grid-area:p}.fr .fc{grid-area:c;font-size:12px}.fr .fd{grid-area:d;font-size:12px}.fr .fl{grid-area:l;font-size:12px;justify-self:end}.fr .fs{grid-area:s;justify-self:end}.fboard{padding:14px 12px 8px}}
-.tbn{color:var(--mut);font-weight:500}
-#navl sup em{font-style:normal;opacity:.6;font-weight:600}
+/* v20: caution tape between winter and spring */
+.tape{position:relative;margin:6px -40px 26px;padding:10px 0;overflow:hidden}
+.tape-in{transform:rotate(-1.6deg);background:#ffd400;color:#111;box-shadow:0 10px 18px -10px #0006,inset 0 1px 0 #fff8;position:relative}
+.tape-in::before,.tape-in::after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(-45deg,#111 0 10px,#ffd400 10px 20px)}
+.tape-in::before{top:0}.tape-in::after{bottom:0}
+.tape-run{display:inline-flex;white-space:nowrap;padding:13px 0 12px;animation:tapemove 55s linear infinite}
+.tape:hover .tape-run{animation-play-state:paused}
+.tape .tk{all:unset;display:inline-flex;align-items:center;padding:0 18px;font:800 14px/1.2 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#111;position:relative}
+.tape .tk::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;background:#111;transform:rotate(45deg)}
+.tape .tk b{font-weight:900}
+.tape button.tk{cursor:pointer}
+.tape button.tk:hover b{text-decoration:underline}
+.tape button.tk:focus-visible{outline:2px solid #111;outline-offset:2px}
+@keyframes tapemove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tape-run{animation:none}.tape-in{overflow-x:auto}}
+@media(max-width:600px){.tape{margin:4px -20px 20px}.tape .tk{font-size:12px;padding:0 13px}.tape-run{padding:11px 0 10px}}
 /* v19: stacked winter badges + seasonal ambient animations */
 .pos .badges{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:calc(100% - 20px);z-index:2}
 .pos .badges .badge{position:static;max-width:none}
@@ -791,9 +781,10 @@ function tbN(g){if(typeof TBA==='undefined')return 0;const k=g.id.slice(2);retur
 function tbaHTML(g){if(typeof TBA==='undefined')return'';const k=g.id.slice(2);const xs=TBA.filter(x=>mode==='season'?x.s===k:x.c===k).sort((a,b)=>a.s==='summer'&&b.s==='summer'?bySum(a,b):0);if(!xs.length)return'';
  return `<div class="tbin"><div class="tbh"><b>${tt('Скоро анонсируем','Coming soon')}</b><span>${tt('даты, стоимость и презентации будут опубликованы позже','dates, fees and presentations will be published later')}</span></div><div class="tbal">${xs.map(x=>`<div class="tb" style="--sc:${SEAS[x.s][2]}"><b>${esc(EN&&x.te||x.t)}</b><span class="tg">TBA</span><span>${mode==='cat'?`<i>${esc(SEAS[x.s][0].replace(/ 20\d\d/,''))}</i> · `:''}${(EN?x.me:x.m)?esc(EN?x.me:x.m):''}${(EN&&x.ple||x.pl)?' · '+esc(EN&&x.ple||x.pl):''}</span></div>`).join('')}</div></div>`}
 function tickHTML(){const L=TR.filter(p=>(p.s==='spring'||p.s==='summer')&&ready(p)&&p.left!=null).sort((a,b)=>a.sd-b.sd);if(!L.length)return'';
- const st=p=>p.reg&&pd(p.reg)>=T?`<span class="fs early">${tt('ранняя цена до ','early price ')}${fmt(pd(p.reg))}</span>`:p.left<=100?`<span class="fs hot"><i></i>${tt('идёт набор','boarding')}</span>`:`<span class="fs open"><i></i>${tt('набор открыт','open')}</span>`;
- const rows=L.map(p=>`<button class="fr" data-id="${p.id}"><span class="ft">${esc(fmt(p.sd))}</span><span class="fc">ALA → ${esc(p.code)}</span><span class="fd">${esc(CITY[p.code]?.[2]||'')}</span><span class="fp">${esc(p.t)}</span><span class="fl">${tt('через ','in ')}${dn(p.left)}</span>${st(p)}</button>`).join('');
- return `<div class="fboard" role="region" aria-label="${tt('Табло вылетов','Departures board')}"><div class="fh"><b>✈ ${tt('Вылеты 2027 · идёт набор','Departures 2027 · now enrolling')}</b><span>${tt('количество мест в группах ограничено','places in each group are limited')}</span></div><div class="fcols" aria-hidden="true"><span>${tt('Дата','Date')}</span><span>${tt('Рейс','Route')}</span><span>${tt('Город','City')}</span><span>${tt('Программа','Programme')}</span><span>${tt('До вылета','Departs')}</span><span>${tt('Статус','Status')}</span></div><div class="frs">${rows}</div></div>`}
+ const head=`<span class="tk"><b>⚠ ${tt('Идёт набор','Now enrolling')}</b></span><span class="tk">${tt('Весна и лето 2027','Spring & summer 2027')}</span><span class="tk">${tt('Места ограничены','Limited places')}</span>`;
+ const it=L.map(p=>`<button class="tk" data-id="${p.id}"><b>${esc(p.t)}</b>&nbsp;· ${p.reg&&pd(p.reg)>=T?tt('ранняя цена до ','early price until ')+fmt(pd(p.reg)):tt('вылет ','departs ')+fmt(p.sd)}</button>`).join('');
+ const row=head+it;
+ return `<div class="tape" role="region" aria-label="${tt('Идёт набор','Now enrolling')}"><div class="tape-in"><div class="tape-run">${row}<span aria-hidden="true" style="display:contents">${row.replace(/<button /g,'<button tabindex="-1" ')}</span></div></div></div>`}
 function fxHTML(s){let h='',n;const R=i=>((i*9301+49297)%233280)/233280;
  const leaf='<svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 21 3c-1 10-7 16-16 16zm0 0 8-8"/></svg>',flake='<svg viewBox="0 0 24 24"><path d="M11 2h2v5l3-2 1 1.7-4 2.5V11h2.8l2.5-4 1.7 1-2 3H22v2h-5l2 3-1.7 1-2.5-4H13v2.8l4 2.5-1 1.7-3-2v5h-2v-5l-3 2-1-1.7 4-2.5V13H8.2l-2.5 4L4 16l2-3H2v-2h5L5 8l1.7-1 2.5 4H11V8.2L7 5.7 8 4l3 2z"/></svg>';
  if(s==='fall'){for(let i=0;i<13;i++){const a=R(i+3),c=R(i+11);h+=`<i class="lf" style="left:${(a*96).toFixed(1)}%;--d:${(11+c*8).toFixed(1)}s;--dl:${(-a*14).toFixed(1)}s;--dx:${((c-.5)*120).toFixed(0)}px;--c:${['#ea580c','#f59e0b','#c2410c','#facc15'][i%4]};--z:${(.7+c*.6).toFixed(2)}">${leaf}</i>`}}
