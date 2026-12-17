@@ -538,24 +538,30 @@ h1,h2,h3,.dsp{font-family:Nunito,Onest,sans-serif;font-weight:800;letter-spacing
 .own2 .ownk{background:#111114}
 .badge.priv{background:#0d1330d9!important;color:#fff!important}
 .p.priv{color:var(--mut);font-weight:600}
-/* v17: enrolment ticker between winter and spring */
-.tick{position:relative;margin:4px 0 22px;border-radius:999px;background:linear-gradient(90deg,#0d1330,#1b2bd1);color:#fff;display:flex;align-items:center;overflow:hidden;box-shadow:0 14px 26px -18px #1b2bd1}
-.tick .now{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:#e0453a;font:800 13px/1 Nunito,sans-serif;letter-spacing:.02em;z-index:2;border-radius:999px 0 0 999px}
-.tick .now i{width:8px;height:8px;border-radius:50%;background:#fff;animation:tpulse 1.6s ease-in-out infinite}
+/* v18: departures board between winter and spring */
+.fboard{margin:4px 0 22px;background:#0b1024;border-radius:22px;padding:16px 18px 10px;color:#e8ecff;box-shadow:0 18px 30px -22px #0b1024;font-variant-numeric:tabular-nums}
+.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 2px 10px}
+.fh b{font:800 16px/1.2 Nunito,sans-serif;color:#ffd166;letter-spacing:.02em}
+.fh span{font-size:13px;color:#9aa3c7}
+.fcols,.fr{display:grid;grid-template-columns:70px 108px 120px minmax(0,1fr) 110px 150px;gap:10px;align-items:center}
+.fcols{padding:0 10px 6px;font-size:11px;color:#7b84ad;border-bottom:1px solid #ffffff14}
+.frs{max-height:330px;overflow-y:auto}
+.fr{all:unset;display:grid;grid-template-columns:70px 108px 120px minmax(0,1fr) 110px 150px;gap:10px;align-items:center;box-sizing:border-box;width:100%;cursor:pointer;padding:9px 10px;border-bottom:1px solid #ffffff0d;font-size:14px;border-radius:10px}
+.fr:hover{background:#ffffff0d}
+.fr:focus-visible{outline:2px solid #ffd166;outline-offset:-2px}
+.fr .ft,.fr .fc{font-weight:700;color:#fff;letter-spacing:.03em}
+.fr .fc{color:#ffd166}
+.fr .fd{color:#aab3dd}
+.fr .fp{font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr .fl{color:#aab3dd}
+.fs{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.fs i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.fs.hot{background:#16a34a26;color:#4ade80}.fs.hot i{animation:tpulse 1.6s ease-in-out infinite}
+.fs.open{background:#ffffff14;color:#cfd6ff}
+.fs.early{background:#ffd16626;color:#ffd166}
 @keyframes tpulse{0%,100%{opacity:1}50%{opacity:.25}}
-.tick .tv{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.tick .tt{display:inline-flex;white-space:nowrap;animation:tmove 60s linear infinite}
-.tick:hover .tt{animation-play-state:paused}
-.tick .tt span{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:14px}
-.tick .tt b{font-weight:700}
-.tick .tt button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:14px}
-.tick .tt button:hover b{text-decoration:underline}
-.tick .tt button:focus-visible{outline:2px solid #ffb703;outline-offset:-4px;border-radius:999px}
-.tick .tt em{font-style:normal;color:#ffd166;font-weight:700}
-.tick .tt .sep{opacity:.35;padding:0}
-@keyframes tmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.tick .tt{animation:none}.tick .tv{overflow-x:auto}}
-@media(max-width:600px){.tick{border-radius:18px}.tick .now{padding:10px 12px;font-size:11.5px;border-radius:18px 0 0 18px}.tick .tt span,.tick .tt button{padding:10px 14px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.fs.hot i{animation:none}}
+@media(max-width:760px){.fcols{display:none}.fboard .fr{grid-template-columns:74px 1fr auto;grid-template-areas:"t p s" "c d l";gap:2px 10px;padding:10px 6px}.fr .ft{grid-area:t}.fr .fp{grid-area:p}.fr .fc{grid-area:c;font-size:12px}.fr .fd{grid-area:d;font-size:12px}.fr .fl{grid-area:l;font-size:12px;justify-self:end}.fr .fs{grid-area:s;justify-self:end}.fboard{padding:14px 12px 8px}}
 </style>
 </head>
 <body>
@@ -676,7 +682,8 @@ const art=p=>`<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMax meet" ari
 /* --- hero --- */
 const TR=P.filter(p=>!p.local);const up=TR.filter(p=>!p.past);
 const fallN=P.filter(p=>p.s==='fall').reduce((s,p)=>s+(p.act||0),0);
-$('#stats').innerHTML=[[up.length,tt('программ впереди','upcoming programmes')],[new Set(up.map(p=>p.code)).size,tt('направлений','destinations')],[18+'+',tt('стран в маршрутах','countries on our routes')]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+const TBAx=typeof TBA!=='undefined'?TBA:[];const upAll=up.length+TBAx.length;const dests=new Set(up.map(p=>p.code).concat(TBAx.map(x=>x.code)).filter(Boolean)).size;
+$('#stats').innerHTML=[[upAll,tt('программ впереди','upcoming programmes')],[dests,tt('направлений','destinations')],[18+'+',tt('стран в маршрутах','countries on our routes')]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 $('#next').innerHTML=up.filter(p=>p.left!=null).sort((a,b)=>a.sd-b.sd).slice(0,3).map(p=>`<button class="nx" data-id="${p.id}"><span class="d">${p.left}</span><span><small>${EN?(p.left===1?'day':'days')+' to departure':pl(p.left,['день','дня','дней'])+' до вылета'} · ${when(p)}</small><b>${esc(p.t)}</b></span></button>`).join('');
 
 /* --- globe --- */
@@ -755,10 +762,9 @@ function ownHTML(){const p=P.find(x=>x.id==='nova-mun');if(!p)return'';
 function tbaHTML(g){if(typeof TBA==='undefined')return'';const k=g.id.slice(2);const xs=TBA.filter(x=>mode==='season'?x.s===k:x.c===k).sort((a,b)=>a.s==='summer'&&b.s==='summer'?bySum(a,b):0);if(!xs.length)return'';
  return `<div class="tbin"><div class="tbh"><b>${tt('Скоро анонсируем','Coming soon')}</b><span>${tt('даты, стоимость и презентации будут опубликованы позже','dates, fees and presentations will be published later')}</span></div><div class="tbal">${xs.map(x=>`<div class="tb" style="--sc:${SEAS[x.s][2]}"><b>${esc(EN&&x.te||x.t)}</b><span class="tg">TBA</span><span>${mode==='cat'?`<i>${esc(SEAS[x.s][0].replace(/ 20\d\d/,''))}</i> · `:''}${(EN?x.me:x.m)?esc(EN?x.me:x.m):''}${(EN&&x.ple||x.pl)?' · '+esc(EN&&x.ple||x.pl):''}</span></div>`).join('')}</div></div>`}
 function tickHTML(){const L=TR.filter(p=>(p.s==='spring'||p.s==='summer')&&ready(p)&&p.left!=null).sort((a,b)=>a.sd-b.sd);if(!L.length)return'';
- const head=`<span><b>${tt('Открыт набор на весенние и летние программы 2027','Enrolment is open for spring and summer 2027')}</b></span><span class="sep">•</span><span>${tt('количество мест в группах ограничено','places in each group are limited')}</span><span class="sep">•</span>`;
- const it=L.map(p=>`<button data-id="${p.id}"><b>${esc(p.t)}</b><em>${p.reg&&pd(p.reg)>=T?tt('ранняя цена до ','early price until ')+fmt(pd(p.reg)):tt('вылет через ','departs in ')+dn(p.left)}</em></button><span class="sep">•</span>`).join('');
- const row=head+it;
- return `<div class="tick" role="region" aria-label="${tt('Открыт набор','Enrolment open')}"><span class="now"><i></i>${tt('Идёт набор','Now enrolling')}</span><div class="tv"><div class="tt">${row}<span aria-hidden="true" style="display:contents">${row.replace(/<button /g,'<button tabindex="-1" ')}</span></div></div></div>`}
+ const st=p=>p.reg&&pd(p.reg)>=T?`<span class="fs early">${tt('ранняя цена до ','early price ')}${fmt(pd(p.reg))}</span>`:p.left<=100?`<span class="fs hot"><i></i>${tt('идёт набор','boarding')}</span>`:`<span class="fs open"><i></i>${tt('набор открыт','open')}</span>`;
+ const rows=L.map(p=>`<button class="fr" data-id="${p.id}"><span class="ft">${esc(fmt(p.sd))}</span><span class="fc">ALA → ${esc(p.code)}</span><span class="fd">${esc(CITY[p.code]?.[2]||'')}</span><span class="fp">${esc(p.t)}</span><span class="fl">${tt('через ','in ')}${dn(p.left)}</span>${st(p)}</button>`).join('');
+ return `<div class="fboard" role="region" aria-label="${tt('Табло вылетов','Departures board')}"><div class="fh"><b>✈ ${tt('Вылеты 2027 · идёт набор','Departures 2027 · now enrolling')}</b><span>${tt('количество мест в группах ограничено','places in each group are limited')}</span></div><div class="fcols" aria-hidden="true"><span>${tt('Дата','Date')}</span><span>${tt('Рейс','Route')}</span><span>${tt('Город','City')}</span><span>${tt('Программа','Programme')}</span><span>${tt('До вылета','Departs')}</span><span>${tt('Статус','Status')}</span></div><div class="frs">${rows}</div></div>`}
 function render(){
  const L=TR.filter(p=>(cat==='all'||p.c===cat)&&(!q||hay(p).includes(q)));
  let groups;
