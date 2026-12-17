@@ -465,21 +465,11 @@ h1,h2,h3,.dsp{font-family:Nunito,Onest,sans-serif;font-weight:800;letter-spacing
 .rv.par figcaption b{background:#2b4bf01a;color:#2b4bf0}
 #local .local,#local{}
 
-/* v10: own product banner */
-.own{margin-top:18px;display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:0;background:linear-gradient(120deg,#132a8f,#2b4bf0 55%,#5b7bff);color:#fff;border-radius:28px;overflow:hidden;cursor:pointer;box-shadow:0 24px 40px -26px #1a2fb0;transition:transform .2s}
-.own:hover{transform:translateY(-2px)}
-.own:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
-.ownimg{position:relative;aspect-ratio:16/9;background:#0d1a5c}
-.ownimg img{width:100%;height:100%;object-fit:cover;display:block}
-.ownb{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.ownk{align-self:flex-start;background:#ffb703;color:#1b1b1b;font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 12px}
-.ownb h3{margin:2px 0 0;font:900 clamp(24px,3vw,34px)/1.05 Nunito,sans-serif}
-.ownm{margin:0;opacity:.85;font-size:14.5px}
-.ownb ul{list-style:none;padding:0;margin:6px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
-.ownb li{background:#ffffff1f;border-radius:14px;padding:7px 12px;font-size:13.5px}
-.ownb li b{font-weight:800}
-.ownbtn{align-self:flex-start;margin-top:4px;background:#fff;color:#1a2fb0;font-weight:800;border-radius:999px;padding:9px 18px;font-size:14px}
-@media(max-width:720px){.own{grid-template-columns:1fr}.ownb{padding:18px 18px 20px}}
+/* v10: own product row */
+.ownh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 10px}
+.ownh p{margin:0;font-size:14.5px;color:var(--mut)}
+.ownh p b{color:var(--ink);font-weight:700}
+.ownk{background:#2b4bf0;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:4px 12px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -642,7 +632,7 @@ function poster(p){
 const ready=p=>!!(p.price&&p.decks.length);
 const byDate=(a,b)=>ORD.indexOf(a.s)-ORD.indexOf(b.s)||(ready(b)-ready(a))||((a.sd||9e15)-(b.sd||9e15));
 function ownHTML(){const p=P.find(x=>x.id==='nova-mun');if(!p)return'';
- return `<div class="own" data-id="nova-mun" role="button" tabindex="0"><div class="ownimg"><img src="decks/nova-mun/01.jpg" alt="NOVA MUN 2026" loading="lazy"><span class="sold">PROGRAM COMPLETE</span></div><div class="ownb"><span class="ownk">Собственный продукт NOVA</span><h3>NOVA MUN 2026</h3><p class="ownm">4–6 декабря · Алматы · первая MUN-конференция NOVA</p><ul><li><b>6</b> комитетов ООН</li><li><b>3</b> дня на английском</li><li><b>HMUN Dubai</b> — бесплатно для лучших</li></ul><span class="ownbtn">Смотреть программу</span></div></div>`}
+ return `<div class="ownh"><span class="ownk">Собственный продукт NOVA</span><p><b>Возим учеников на международные MUN — поэтому проводим и свои.</b> Первая конференция уже прошла.</p></div><div class="rail mini">${poster(p)}</div>`}
 function render(){
  const L=TR.filter(p=>(cat==='all'||p.c===cat)&&(!q||hay(p).includes(q)));
  let groups;
