@@ -508,6 +508,15 @@ h1,h2,h3,.dsp{font-family:Nunito,Onest,sans-serif;font-weight:800;letter-spacing
 .ownf span{font-size:13px;line-height:1.35;opacity:.92}
 .ownf:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
 @media(max-width:600px){.ownr .ownp{flex-basis:170px}.ownf{flex-basis:140px;padding:12px}.ownf b{font-size:22px}}
+/* v13: interactive globe */
+.map canvas#mcv{touch-action:none;cursor:grab}
+.map canvas#mcv.grab{cursor:grabbing}
+.gz{position:absolute;right:6px;bottom:6px;z-index:4;display:flex;gap:4px}
+.gz button{width:30px;height:30px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font:800 16px/1 Nunito,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.gz button:hover{background:#ffffff40}
+.gz button:focus-visible{outline:2px solid #ffb703;outline-offset:2px}
+.ghint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:4;font-size:11.5px;color:#ffffffa6;pointer-events:none;white-space:nowrap}
+@media(max-width:860px){.gz button{width:28px;height:28px;font-size:15px}.ghint{display:none}}
 </style>
 </head>
 <body>
@@ -518,7 +527,7 @@ h1,h2,h3,.dsp{font-family:Nunito,Onest,sans-serif;font-weight:800;letter-spacing
   <div class="hgrid">
    <div><h1 data-en="International programmes &lt;span class=&quot;nw&quot;&gt;2026–27&lt;/span&gt;">Международные программы <span class="nw">2026–27</span></h1><p class="hsub" data-en="Visits to the world’s leading universities, Model UN conferences, international olympiads and summer academic schools. Departures from Almaty, with NOVA curators throughout the programme.">Визиты в ведущие университеты мира, конференции Model UN, международные олимпиады и летние академические школы. Вылет из Алматы, кураторы NOVA на протяжении всей программы.</p><div class="stats" id="stats"></div>
     <div class="lg"><span><i style="background:#fb923c"></i><em data-en="Autumn">Осень</em></span><span><i style="background:#60a5fa"></i><em data-en="Winter">Зима</em></span><span><i style="background:#4ade80"></i><em data-en="Spring">Весна</em></span><span><i style="background:#facc15"></i><em data-en="Summer">Лето</em></span></div></div>
-   <div class="map"><canvas id="mcv" role="img" aria-label="Глобус: маршруты из Алматы" data-en-aria="Globe: routes from Almaty"></canvas></div>
+   <div class="map"><div class="gz" role="group" aria-label="Масштаб глобуса" data-en-aria="Globe zoom"><button data-gz="+" aria-label="Приблизить" data-en-aria="Zoom in">+</button><button data-gz="-" aria-label="Отдалить" data-en-aria="Zoom out">−</button><button data-gz="0" aria-label="Сбросить вид" data-en-aria="Reset view">⟲</button></div><span class="ghint" data-en="Drag to rotate">Покрутите глобус</span><canvas id="mcv" role="img" aria-label="Глобус: маршруты из Алматы" data-en-aria="Globe: routes from Almaty"></canvas></div>
   </div>
   <div class="next" id="next"></div>
  </div>
@@ -647,10 +656,11 @@ if(cv){
   const B=v3(c[0],c[1]),d=Math.acos(Math.min(1,A3[0]*B[0]+A3[1]*B[1]+A3[2]*B[2]));
   return{c,B,d,n:ps.length,live:live.length,col:SEAS[s][3],id:(live[0]||ps[0]).id,ph:Math.random(),dur:4+d*2.5}}).filter(Boolean);
  const gc=(a,b,d,t)=>{const s=Math.sin(d),x=Math.sin((1-t)*d)/s,y=Math.sin(t*d)/s;return[x*a[0]+y*b[0],x*a[1]+y*b[1],x*a[2]+y*b[2]]};
- let W=0,H=0,R=0,cx=0,cy=0,lon=0,lat=0,hit=[];const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let W=0,H=0,R=0,R0=0,Z=1,cx=0,cy=0,lon=0,lat=0,hit=[];const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const pr=(p,alt=1)=>{const l=lon*RD,f=lat*RD,x1=p[0]*Math.cos(l)+p[1]*Math.sin(l),y1=-p[0]*Math.sin(l)+p[1]*Math.cos(l),x2=x1*Math.cos(f)+p[2]*Math.sin(f),z2=-x1*Math.sin(f)+p[2]*Math.cos(f);
   const sx=y1*alt,sy=z2*alt;return{x:cx+R*sx,y:cy-R*sy,z:x2,v:x2>0||sx*sx+sy*sy>1}};
- const size=()=>{const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0);R=Math.min(H*1.02,W*.47);cx=W/2;cy=H/2};
+ const prL=p=>{const q=pr(p);if(q.z<0){const dx=q.x-cx,dy=q.y-cy,n=Math.hypot(dx,dy)||1;q.x=cx+dx/n*R;q.y=cy+dy/n*R}return q};
+ const size=()=>{const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0);R0=Math.min(H*1.02,W*.47);R=R0*Z;cx=W/2;cy=H/2};
  new ResizeObserver(size).observe(cv);size();
  let t0=performance.now();
  const frame=now=>{const dt=(now-t0)/1000;t0=now;if(!W){requestAnimationFrame(frame);return}
@@ -658,7 +668,7 @@ if(cv){
   const gl=ctx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.25);gl.addColorStop(0,'#5b8cff40');gl.addColorStop(1,'#5b8cff00');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy,R*1.25,0,7);ctx.fill();
   const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'#24407e');g.addColorStop(1,'#0b1638');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
   ctx.strokeStyle='#ffffff14';ctx.lineWidth=1;for(let la=-30;la<=60;la+=15){ctx.beginPath();let st=0;for(let lo=-180;lo<=180;lo+=4){const q=pr(v3(lo,la));if(q.z>0){st?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);st=1}else st=0}ctx.stroke()}for(let lo=-150;lo<=180;lo+=30){ctx.beginPath();let st=0;for(let la=-60;la<=80;la+=4){const q=pr(v3(lo,la));if(q.z>0){st?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);st=1}else st=0}ctx.stroke()}
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.beginPath();for(const r of rings){r.forEach((p,i)=>{const q=pr(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.closePath()}const lg=ctx.createLinearGradient(cx,cy-R,cx,cy+R);lg.addColorStop(0,'#3d62a8');lg.addColorStop(1,'#284984');ctx.fillStyle=lg;ctx.fill('evenodd');ctx.strokeStyle='#9db9f040';ctx.lineWidth=.8;ctx.stroke();ctx.restore();
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.beginPath();for(const r of rings){r.forEach((p,i)=>{const q=prL(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.closePath()}const lg=ctx.createLinearGradient(cx,cy-R,cx,cy+R);lg.addColorStop(0,'#3d62a8');lg.addColorStop(1,'#284984');ctx.fillStyle=lg;ctx.fill('evenodd');ctx.strokeStyle='#9db9f040';ctx.lineWidth=.8;ctx.stroke();ctx.restore();
   hit=[];const small=W<520,boxes=[];{const a=pr(A3);if(a.z>0)boxes.push([a.x+8,a.y-18,56,14])}
   for(const r of routes){const h=.03+.1*r.d/Math.PI;ctx.strokeStyle=r.col;ctx.globalAlpha=r.live?.9:.45;ctx.lineWidth=1.4;ctx.setLineDash([3,4]);ctx.beginPath();let st=0;
    for(let i=0;i<=40;i++){const t=i/40,q=pr(gc(A3,r.B,r.d,t),1+h*Math.sin(Math.PI*t));if(q.v){st?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);st=1}else st=0}ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
@@ -669,9 +679,21 @@ if(cv){
   const a=pr(A3);if(a.z>0){ctx.fillStyle='#ff5a3644';ctx.beginPath();ctx.arc(a.x,a.y,10,0,7);ctx.fill();ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.arc(a.x,a.y,4.5,0,7);ctx.fill();ctx.font='800 12px Nunito,sans-serif';ctx.fillStyle='#fff';ctx.fillText(tt('Алматы','Almaty'),Math.min(a.x+8,W-60),a.y-8)}
   requestAnimationFrame(frame)};
  requestAnimationFrame(frame);
+ /* drag to rotate, pinch / ctrl+wheel / buttons to zoom */
+ const setZ=z=>{Z=Math.max(.8,Math.min(2.6,z));R=R0*Z};const clampV=()=>{lon=Math.max(-85,Math.min(85,lon));lat=Math.max(-40,Math.min(40,lat))};
+ const pts=new Map();let moved=0,pinch0=0,z0=1;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(pts.size===2){const [a,c]=[...pts.values()];pinch0=Math.hypot(a.x-c.x,a.y-c.y);z0=Z}cv.classList.add('grab')});
+ cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;
+  if(pts.size>=2){const [a,c]=[...pts.values()];const d=Math.hypot(a.x-c.x,a.y-c.y);if(pinch0)setZ(z0*d/pinch0);moved=9;return}
+  moved+=Math.abs(dx)+Math.abs(dy);const k=55/(R||200);lon-=dx*k;lat+=dy*k;clampV()});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size)cv.classList.remove('grab')};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();setZ(Z*Math.exp(-e.deltaY*.01))},{passive:false});
+ cv.addEventListener('dblclick',e=>{e.preventDefault();setZ(Z<1.6?Z*1.5:1)});
+ document.querySelectorAll('[data-gz]').forEach(bt=>bt.addEventListener('click',()=>{const v=bt.dataset.gz;if(v==='0'){lon=0;lat=0;setZ(1)}else setZ(Z*(v==='+'?1.3:1/1.3))}));
  const near=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=196;for(const h of hit){const d=(h[0]-x)**2+(h[1]-y)**2;if(d<bd){bd=d;best=h[2]}}return best};
  cv.addEventListener('mousemove',e=>{cv.style.cursor=near(e)?'pointer':'default'});
- cv.addEventListener('click',e=>{const id=near(e);if(id)open(id)});
+ cv.addEventListener('click',e=>{if(moved>6)return;const id=near(e);if(id)open(id)});
 }
 
 /* --- rails --- */
