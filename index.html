@@ -346,6 +346,32 @@ h1,h2,h3,.dsp{font-family:Literata,Georgia,serif;font-weight:650;letter-spacing:
  .pc .dlb{font-size:11px}
  .pc{padding-bottom:10px;border-radius:14px}.pc .pos{border-radius:14px 14px 0 0}
 }
+
+/* why v2 */
+.why2{margin:8px 0 6px}
+.why2 h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 16px}
+.wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wg>div{background:var(--card);border-radius:16px;padding:18px 18px 16px;box-shadow:0 1px 2px #0d133012,0 16px 28px -26px #0d1330;display:flex;flex-direction:column;gap:6px}
+.wg svg{width:34px;height:34px;padding:7px;border-radius:10px;fill:#fff;background:var(--night);margin-bottom:6px}
+.wg>div:nth-child(2) svg{background:#e0453a}.wg>div:nth-child(3) svg{background:#16a34a}.wg>div:nth-child(4) svg{background:#e0a91b}
+.wg b{font:600 17px/1.25 Literata,Georgia,serif;color:var(--ink)}
+.wg span{font-size:14px;line-height:1.45;color:var(--mut)}
+.wproof{margin:14px 2px 0;font-size:14.5px;color:var(--mut)}.wproof b{font:600 20px Literata,Georgia,serif;color:var(--ink);margin-right:2px}
+@media(max-width:900px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wg{gap:8px}.wg>div{padding:13px 12px;gap:4px}.wg svg{width:28px;height:28px;padding:6px;margin-bottom:2px}.wg b{font-size:14.5px}.wg span{font-size:12.5px;line-height:1.4}.wproof{font-size:13px}.wproof b{font-size:17px}}
+/* brief (copyable description) */
+.brief{white-space:pre-line;font-size:14.5px;line-height:1.55;background:var(--soft);border-radius:12px;padding:14px 16px;max-height:320px;overflow:auto}
+/* past programs compact */
+.rail.mini{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:6px}
+.rail.mini .pc{flex:0 0 210px;scroll-snap-align:start;gap:2px;padding-bottom:8px}
+.rail.mini .pos{aspect-ratio:16/9!important}
+.rail.mini .stub{padding:8px 10px 0;gap:2px;margin-top:2px}
+.rail.mini .rt{display:none}
+.rail.mini .ttl{font-size:14px!important}
+.rail.mini .meta{font-size:12px}
+.rail.mini .deck,.rail.mini .prc{display:none}
+.rail.mini .sold{font-size:11px;padding:5px 0}
+@media(max-width:600px){.rail.mini .pc{flex-basis:46%}}
 </style>
 </head>
 <body>
@@ -366,13 +392,15 @@ h1,h2,h3,.dsp{font-family:Literata,Georgia,serif;font-weight:650;letter-spacing:
 
 <main class="band">
  <div class="wrap">
-  <section id="why" class="why">
-   <b class="wh">Почему NOVA Academy</b>
-   <span><b>Эксперты по поступлению</b> едут вместе с группой</span>
-   <span><b>Поездка без родителей</b> — ребёнок становится самостоятельнее и увереннее в себе</span>
-   <span><b>300+ университетов</b> по всему миру</span>
-   <span><b>Связь 24/7</b> и кураторы на всём маршруте</span>
-   <span><b>Халяль-питание</b></span>
+  <section id="why" class="why2" aria-labelledby="whyh">
+   <h2 id="whyh">Почему родители выбирают NOVA Academy</h2>
+   <div class="wg">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2v3.6L12 19.5l6.8-3.7v-3.6L12 15.9l-6.8-3.7z"/></svg><b>Эксперт по поступлению в каждой группе</b><span>С детьми едут не просто гиды, а консультанты, которые сами готовят документы в эти университеты.</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v2h20V7L12 2zM4 11v7h3v-7H4zm6.5 0v7h3v-7h-3zM17 11v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg><b>Университеты изнутри</b><span>Встречи с приёмными комиссиями и казахстанскими студентами — 300+ вузов-партнёров по всему миру.</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4zm-1.2 15.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg><b>Под присмотром 24/7</b><span>Кураторы NOVA на всём маршруте, своя SIM-карта у каждого ученика и постоянная связь с родителями.</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><b>Как дома, только за рубежом</b><span>Халяль-питание, группа из Казахстана, а наши выпускники встречают ребят в своих университетах.</span></div>
+   </div>
+   <p class="wproof"><b>98</b> учеников поехали с нами этой осенью · <b>18+</b> стран · <b>≈35</b> программ в год</p>
   </section>
   <div class="ctrl">
    <div class="seg" role="group" aria-label="Группировка"><button data-mode="season">По сезонам</button><button data-mode="cat">По категориям</button></div>
@@ -511,7 +539,7 @@ function render(){
  else groups=Object.keys(CAT).map(c=>({id:'g-'+c,t:CAT[c],sc:'var(--ink)',items:L.filter(p=>p.c===c).sort(byDate)}));
  groups=groups.filter(g=>g.items.length||mode==='season');
  $('#out').innerHTML=groups.map(g=>`<section class="grp" id="${g.id}"><div class="sh2" style="--sc:${g.sc}"><span class="dot"></span><h2>${esc(g.t)}</h2><p>${g.sub?esc(g.sub)+' · ':''}${g.items.length} ${pl(g.items.length,['программа','программы','программ'])}</p></div>
- ${g.items.length?(mode==='cat'?ORD.filter(s=>g.items.some(p=>p.s===s)).map(s=>`<div class="sub" style="color:${SEAS[s][2]}">● ${SEAS[s][0]}</div><div class="rail">${g.items.filter(p=>p.s===s).map(poster).join('')}</div>`).join(''):`<div class="rail">${g.items.map(poster).join('')}</div>`):'<div class="empty">Ничего не найдено по фильтру.</div>'}</section>`).join('');
+ ${g.items.length?(mode==='cat'?ORD.filter(s=>g.items.some(p=>p.s===s)).map(s=>`<div class="sub" style="color:${SEAS[s][2]}">● ${SEAS[s][0]}</div><div class="rail">${g.items.filter(p=>p.s===s).map(poster).join('')}</div>`).join(''):`<div class="rail${g.items.every(p=>p.past)?' mini':''}">${g.items.map(poster).join('')}</div>`):'<div class="empty">Ничего не найдено по фильтру.</div>'}</section>`).join('');
  const qv=$('#q')?.value||'';
  $('#navl').innerHTML=groups.map(g=>`<a href="#${g.id}" data-jump="${g.id}" style="--sc:${g.sc}"><i></i>${esc(g.t.replace(' 2026',''))}<sup>${g.items.length}</sup></a>`).join('')+`<a href="#local" data-jump="local" style="--sc:#64748b"><i></i>Локальные<sup>${LOCAL.length}</sup></a><input type="search" id="q" placeholder="Город, университет, программа…" aria-label="Поиск">`;
  const qi=$('#q');qi.value=qv;if(q)qi.focus();
@@ -533,14 +561,14 @@ function open(id){const p=P.find(x=>x.id===id);if(!p)return;cur=p;if(!sh.classLi
  pn.innerHTML=`<button class="close" data-close aria-label="Закрыть">×</button>
  ${p.cover?`<div class="cov"><img src="decks/${p.id}/01.jpg" alt="Обложка презентации"></div><div class="ttlb" style="--sc:${p.local?'#64748b':SEAS[p.s][2]}"><div class="k">● ${p.local?'Локальное событие · Казахстан':SEAS[p.s][0]+' · '+CAT[p.c]}${p.past?' · прошло':''}</div><h2 id="ptitle">${esc(p.t)}</h2><p>${esc(p.pl)}</p>${p.price?`<div class="tprice">${esc(p.price)}${p.price2?`<small>${esc(p.price2)}</small>`:''}</div>`:''}</div>`:`<div class="ph">${art(p)}<span class="code2">${p.code}</span><div class="k">${SEAS[p.s][0]} · ${CAT[p.c]}${p.past?' · SOLD OUT':''}</div><h2 id="ptitle">${esc(p.t)}</h2><p>${esc(p.pl)}</p></div>`}
  <div class="pb"><div class="facts">${f.map(([a,b,big])=>`<div${big?' class="big"':''}><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
- <div class="acts" style="margin:0 0 24px">${p.decks.map((d,di)=>`<button class="btn ${di?'gh':'acc'}" data-slide="${di}:0">▶ Презентация${d.l?' · '+d.l:''}</button>`).join('')}${p.past?'':'<button class="btn gh" data-mjump>Текст для рассылки</button>'}</div>
+ <div class="acts" style="margin:0 0 24px">${p.decks.map((d,di)=>`<button class="btn ${di?'gh':'acc'}" data-slide="${di}:0">▶ Презентация${d.l?' · '+d.l:''}</button>`).join('')}${p.past?'':'<button class="btn gh" data-mjump>Коротко о программе</button>'}</div>
  ${p.pitch?`<div class="pitch"><h3>${p.past?'Что было в программе':p.local?'О конференции':'Почему стоит поехать'}</h3><ol>${li(p.pitch)}</ol></div>`:''}
  ${p.who?`<h3 class="t">${esc(p.whoT)}</h3><div class="box">${p.who.map(([n,v])=>`<div class="wr"><span>${esc(n)}</span><i style="width:${(v/p.who[0][1]*100).toFixed(0)}%"></i><b>${v}</b></div>`).join('')}<p class="note" style="margin:10px 0 0">${esc(p.whoN)}</p></div>`:''}
  ${p.unis?`<h3 class="t">Университеты</h3><div class="unis">${p.unis.map(u=>`<span>${esc(u)}</span>`).join('')}</div>`:''}
  ${schHTML(p)||(p.plan?`<h3 class="t">Маршрут</h3><ul class="days">${p.plan.map(([d,t])=>`<li><b>${esc(d)}</b>${esc(t)}</li>`).join('')}</ul>`:'')}
  ${p.inc?`<h3 class="t">Что входит</h3><div class="two"><div class="box"><h4>Входит</h4><ul>${li(p.inc)}</ul></div>${p.exc?`<div class="box no"><h4>Не входит</h4><ul>${li(p.exc)}</ul></div>`:''}</div>`:''}
  ${deck}
- ${p.past?'':`<h3 class="t" id="mailh">Текст для рассылки</h3><div class="mail"><textarea id="mtxt" class="msg" rows="${Math.min(24,parentMsg(p).split('\n').length+1)}" aria-labelledby="mailh">${esc(parentMsg(p))}</textarea><div class="mrow"><button class="btn acc" data-mcopy>Скопировать текст</button><span class="note" id="mnote">Текст можно поправить прямо здесь перед копированием.</span></div></div>`}
+ ${p.past?'':`<h3 class="t" id="mailh">Коротко о программе</h3><div class="mail"><div id="mtxt" class="brief">${esc(parentMsg(p))}</div><div class="mrow"><button class="btn gh" data-mcopy>Скопировать описание</button><span class="note" id="mnote">Удобно переслать в WhatsApp или Telegram.</span></div></div>`}
  ${!p.pitch&&!p.inc?'<p class="note">Описание добавим из презентации программы.</p>':''}
  <div class="acts">${p.decks.length?'':p.deck?`<a class="btn gh" href="${esc(p.deck)}" target="_blank" rel="noopener">Презентация в Google Drive ↗</a>`:'<span class="btn off">Презентации пока нет</span>'}${p.past?'':`<a class="btn acc" href="https://wa.me/77077903131?text=${encodeURIComponent('Здравствуйте! Хочу узнать подробнее о программе «'+p.t+'» ('+when(p)+(p.sd?' '+p.sd.getFullYear():'')+').')}" target="_blank" rel="noopener">Записаться через WhatsApp</a>`}<button class="btn gh" data-copy="${p.id}">Поделиться программой</button></div>
  <div id="msgbox"></div>
@@ -582,7 +610,7 @@ document.addEventListener('click',e=>{
  const sl=e.target.closest('[data-slide]');if(sl){const[a,c]=sl.dataset.slide.split(':').map(Number);return vOpen(a,c)}
  if(e.target.closest('[data-close]'))return close();
  if(e.target.closest('[data-mjump]')){$('#mailh').scrollIntoView({behavior:'smooth',block:'start'});return}
- const mc=e.target.closest('[data-mcopy]');if(mc){const ta=$('#mtxt');const ok=()=>{mc.textContent='Скопировано';$('#mnote').textContent='Вставьте в WhatsApp или Telegram.';setTimeout(()=>{mc.textContent='Скопировать текст'},2500)};navigator.clipboard?navigator.clipboard.writeText(ta.value).then(ok,()=>{ta.select();document.execCommand('copy');ok()}):(ta.select(),document.execCommand('copy'),ok());return}
+ const mc=e.target.closest('[data-mcopy]');if(mc){const tx=$('#mtxt').innerText;const ok=()=>{mc.textContent='Скопировано ✓';setTimeout(()=>{mc.textContent='Скопировать описание'},2500)};const fb=()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()};navigator.clipboard?navigator.clipboard.writeText(tx).then(ok,fb):fb();return}
  const mg=e.target.closest('[data-msg]');if(mg){const t=parentMsg(P.find(x=>x.id===mg.dataset.msg));const box=$('#msgbox');box.innerHTML='';const ta=document.createElement('textarea');ta.className='msg';ta.value=t;ta.rows=Math.min(18,t.split('\n').length+1);box.appendChild(ta);navigator.clipboard.writeText(t).then(()=>{$('#cpn').textContent='Сообщение скопировано — вставьте в WhatsApp. Текст можно поправить ниже.'},()=>{ta.select();$('#cpn').textContent='Выделите текст ниже и скопируйте.'});return}
  const c=e.target.closest('[data-copy]');if(c){const u=location.href.split('#')[0]+'#'+c.dataset.copy;const pp=P.find(x=>x.id===c.dataset.copy);if(navigator.share){navigator.share({title:'NOVA Academy — '+(pp?pp.t:''),url:u}).catch(()=>{});return}navigator.clipboard.writeText(u).then(()=>{$('#cpn').textContent='Ссылка скопирована.'},()=>{$('#cpn').textContent=u});return}
  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView();return}
