@@ -326,6 +326,26 @@ h1,h2,h3,.dsp{font-family:Literata,Georgia,serif;font-weight:650;letter-spacing:
 .sd li.k span::before,.klg span::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--kc)}
 .k-les{--kc:#2b4bf0}.k-exc{--kc:#e0453a}.k-eve{--kc:#e0a91b}.k-fly{--kc:#94a3b8}
 .klg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:-2px 0 10px}.klg span{position:relative;padding-left:14px}.klg span::before{top:.45em}
+
+/* mobile: 2 cards per row, taller narrower cards */
+@media(max-width:600px){
+ .rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+ .pc .pos{aspect-ratio:4/5}
+ .pc .pos img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+ .pos .badge{top:7px;right:7px;font-size:10.5px;padding:2px 7px}
+ .pos .deck{left:7px;bottom:9px;font-size:0;padding:5px 8px}.pos .deck::first-letter{font-size:11px}
+ .pos .prc{right:7px;bottom:9px;font-size:12px;padding:3px 8px}
+ .sold{font-size:11px;padding:6px 0;top:42%}
+ .pos .cap{font-size:13px;right:8px;left:9px;bottom:38px}
+ .pos .code2{font-size:24px}
+ .stub{padding:10px 10px 0;gap:4px}
+ .stub::before{left:-7px}.stub::after{right:-7px}.stub::before,.stub::after{width:14px;height:14px;top:-8px}
+ .rt{font-size:11px;gap:5px;letter-spacing:.05em}.rt small{display:none}.rt svg{width:12px;height:12px}
+ .pc .ttl{font-size:14.5px}
+ .pc .meta{font-size:11.5px;flex-wrap:wrap}
+ .pc .dlb{font-size:11px}
+ .pc{padding-bottom:10px;border-radius:14px}.pc .pos{border-radius:14px 14px 0 0}
+}
 </style>
 </head>
 <body>
