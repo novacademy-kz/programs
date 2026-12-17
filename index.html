@@ -783,7 +783,7 @@ function tbaHTML(g){if(typeof TBA==='undefined')return'';const k=g.id.slice(2);c
 function tickHTML(){const L=TR.filter(p=>(p.s==='spring'||p.s==='summer')&&ready(p)&&p.left!=null).sort((a,b)=>a.sd-b.sd);if(!L.length)return'';
  const head=`<span class="tk"><b>⚠ ${tt('Идёт набор','Now enrolling')}</b></span><span class="tk">${tt('Весна и лето 2027','Spring & summer 2027')}</span><span class="tk">${tt('Места ограничены','Limited places')}</span>`;
  const it=L.map(p=>`<button class="tk" data-id="${p.id}"><b>${esc(p.t)}</b>&nbsp;· ${p.reg&&pd(p.reg)>=T?tt('ранняя цена до ','early price until ')+fmt(pd(p.reg)):tt('вылет ','departs ')+fmt(p.sd)}</button>`).join('');
- const row=head+it;
+ const row=head+head+head;
  return `<div class="tape" role="region" aria-label="${tt('Идёт набор','Now enrolling')}"><div class="tape-in"><div class="tape-run">${row}<span aria-hidden="true" style="display:contents">${row.replace(/<button /g,'<button tabindex="-1" ')}</span></div></div></div>`}
 function fxHTML(s){let h='',n;const R=i=>((i*9301+49297)%233280)/233280;
  const leaf='<svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 21 3c-1 10-7 16-16 16zm0 0 8-8"/></svg>',flake='<svg viewBox="0 0 24 24"><path d="M11 2h2v5l3-2 1 1.7-4 2.5V11h2.8l2.5-4 1.7 1-2 3H22v2h-5l2 3-1.7 1-2.5-4H13v2.8l4 2.5-1 1.7-3-2v5h-2v-5l-3 2-1-1.7 4-2.5V13H8.2l-2.5 4L4 16l2-3H2v-2h5L5 8l1.7-1 2.5 4H11V8.2L7 5.7 8 4l3 2z"/></svg>';
