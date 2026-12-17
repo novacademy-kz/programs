@@ -720,7 +720,7 @@ if(cv){
     if(q.v){const a=Math.atan2(q2.y-q.y,q2.x-q.x);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a);ctx.fillStyle='#fff';ctx.shadowColor='#000a';ctx.shadowBlur=3;ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-4,-4);ctx.lineTo(-2,0);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore()}}
    const p=pr(r.B);if(p.z>0){ctx.fillStyle=r.col+'40';ctx.beginPath();ctx.arc(p.x,p.y,7,0,7);ctx.fill();ctx.fillStyle=r.col;ctx.beginPath();ctx.arc(p.x,p.y,3.2,0,7);ctx.fill();hit.push([p.x,p.y,r.id]);
     if(!small){ctx.font='600 11px Onest,sans-serif';const tx=`${r.c[2]} · ${r.n}`,tw=ctx.measureText(tx).width;let lx=p.x+7;if(lx+tw>W-2)lx=p.x-7-tw;const ly=Math.max(12,p.y-6),bx=[lx,ly-10,tw,13];if(!boxes.some(o=>bx[0]<o[0]+o[2]&&o[0]<bx[0]+tw&&bx[1]<o[1]+o[3]&&o[1]<bx[1]+13)){boxes.push(bx);ctx.fillStyle='#e9eaf3';ctx.fillText(tx,lx,ly)}}}}
-  const a=pr(A3);if(a.z>0){ctx.fillStyle='#ff5a3644';ctx.beginPath();ctx.arc(a.x,a.y,10,0,7);ctx.fill();ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.arc(a.x,a.y,4.5,0,7);ctx.fill();ctx.font='800 12px Nunito,sans-serif';ctx.fillStyle='#fff';ctx.fillText(tt('Алматы','Almaty'),Math.min(a.x+8,W-60),a.y-8)}
+  const a=pr(A3);if(a.z>0){ctx.fillStyle='#ff5a3644';ctx.beginPath();ctx.arc(a.x,a.y,10,0,7);ctx.fill();ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.arc(a.x,a.y,4.5,0,7);ctx.fill();ctx.font='800 12px Nunito,sans-serif';ctx.fillStyle='#fff';ctx.fillText('KZ',Math.min(a.x+8,W-60),a.y-8)}
   requestAnimationFrame(frame)};
  requestAnimationFrame(frame);
  /* drag to rotate, pinch / ctrl+wheel / buttons to zoom */
