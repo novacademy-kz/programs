@@ -464,6 +464,22 @@ h1,h2,h3,.dsp{font-family:Nunito,Onest,sans-serif;font-weight:800;letter-spacing
 .rv figcaption b{background:#e0453a1a;color:#c2352b;border-radius:999px;padding:3px 10px;font-weight:700}
 .rv.par figcaption b{background:#2b4bf01a;color:#2b4bf0}
 #local .local,#local{}
+
+/* v10: own product banner */
+.own{margin-top:18px;display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:0;background:linear-gradient(120deg,#132a8f,#2b4bf0 55%,#5b7bff);color:#fff;border-radius:28px;overflow:hidden;cursor:pointer;box-shadow:0 24px 40px -26px #1a2fb0;transition:transform .2s}
+.own:hover{transform:translateY(-2px)}
+.own:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+.ownimg{position:relative;aspect-ratio:16/9;background:#0d1a5c}
+.ownimg img{width:100%;height:100%;object-fit:cover;display:block}
+.ownb{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ownk{align-self:flex-start;background:#ffb703;color:#1b1b1b;font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 12px}
+.ownb h3{margin:2px 0 0;font:900 clamp(24px,3vw,34px)/1.05 Nunito,sans-serif}
+.ownm{margin:0;opacity:.85;font-size:14.5px}
+.ownb ul{list-style:none;padding:0;margin:6px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
+.ownb li{background:#ffffff1f;border-radius:14px;padding:7px 12px;font-size:13.5px}
+.ownb li b{font-weight:800}
+.ownbtn{align-self:flex-start;margin-top:4px;background:#fff;color:#1a2fb0;font-weight:800;border-radius:999px;padding:9px 18px;font-size:14px}
+@media(max-width:720px){.own{grid-template-columns:1fr}.ownb{padding:18px 18px 20px}}
 </style>
 </head>
 <body>
@@ -504,10 +520,6 @@ h1,h2,h3,.dsp{font-family:Nunito,Onest,sans-serif;font-weight:800;letter-spacing
    <div class="sh2" style="--sc:#94a3b8"><span class="dot"></span><h2>Скоро анонсируем</h2><p>Детали, цены и презентации появятся позже</p></div>
    <div class="tbal" id="tbal"></div>
    <p class="tban">Хотите узнать первыми? <a id="tbawa" target="_blank" rel="noopener">Напишите нам в WhatsApp</a> — пришлём программу, как только она будет готова.</p>
-  </section>
-  <section class="grp" id="local">
-   <div class="sh2" style="--sc:#64748b"><span class="dot"></span><h2>Наши события в Казахстане</h2><p>Проводим сами — для учеников из разных школ</p></div>
-   <div class="local" id="locl"></div>
   </section>
   <section class="grp" id="reviews">
    <div class="sh2" style="--sc:#e0453a"><span class="dot"></span><h2>Что говорят родители и ученики</h2><p>Из анкет обратной связи после поездок</p></div>
@@ -629,6 +641,8 @@ function poster(p){
  <div class="stub" style="--sc:${SEAS[p.s][2]}">${p.code&&p.code!=='ALA'?`<div class="rt"><span>ALA</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i><span>${p.code}</span><small>${esc(CITY[p.code]?.[2]||'')}</small></div>`:''}<div class="ttl">${esc(p.t)}</div>${!p.past&&p.dl&&pd(p.dl)>=T?`<div class="dlb" style="padding:0 2px">Регистрация до ${fmt(pd(p.dl))}</div>`:!p.past&&p.reg&&pd(p.reg)>=T?`<div class="dlb" style="padding:0 2px">Ранняя цена до ${fmt(pd(p.reg))}</div>`:''}<div class="meta"><span>${esc(when(p))}</span>${p.price?(p.past?`<span class="p">${esc(p.price)}</span>`:''):'<span class="p na">цена уточняется</span>'}</div></div></button>`}
 const ready=p=>!!(p.price&&p.decks.length);
 const byDate=(a,b)=>ORD.indexOf(a.s)-ORD.indexOf(b.s)||(ready(b)-ready(a))||((a.sd||9e15)-(b.sd||9e15));
+function ownHTML(){const p=P.find(x=>x.id==='nova-mun');if(!p)return'';
+ return `<div class="own" data-id="nova-mun" role="button" tabindex="0"><div class="ownimg"><img src="decks/nova-mun/01.jpg" alt="NOVA MUN 2026" loading="lazy"><span class="sold">PROGRAM COMPLETE</span></div><div class="ownb"><span class="ownk">Собственный продукт NOVA</span><h3>NOVA MUN 2026</h3><p class="ownm">4–6 декабря · Алматы · первая MUN-конференция NOVA</p><ul><li><b>6</b> комитетов ООН</li><li><b>3</b> дня на английском</li><li><b>HMUN Dubai</b> — бесплатно для лучших</li></ul><span class="ownbtn">Смотреть программу</span></div></div>`}
 function render(){
  const L=TR.filter(p=>(cat==='all'||p.c===cat)&&(!q||hay(p).includes(q)));
  let groups;
@@ -636,14 +650,14 @@ function render(){
  else groups=Object.keys(CAT).map(c=>({id:'g-'+c,t:CAT[c],sc:'var(--ink)',items:L.filter(p=>p.c===c).sort(byDate)}));
  groups=groups.filter(g=>g.items.length||mode==='season');
  $('#out').innerHTML=groups.map(g=>`<section class="grp${mode==='season'?' sea':''}" id="${g.id}" style="--sc:${g.sc}"><div class="sh2" style="--sc:${g.sc}"><span class="dot"></span><h2>${esc(g.t)}</h2><p>${g.sub?esc(g.sub)+' · ':''}${g.items.length} ${pl(g.items.length,['программа','программы','программ'])}</p></div>
- ${g.items.length?(mode==='cat'?ORD.filter(s=>g.items.some(p=>p.s===s)).map(s=>`<div class="sub" style="color:${SEAS[s][2]}">● ${SEAS[s][0]}</div><div class="rail">${g.items.filter(p=>p.s===s).map(poster).join('')}</div>`).join(''):`<div class="rail${g.items.every(p=>p.past)?' mini':''}">${g.items.map(poster).join('')}</div>`):'<div class="empty">Ничего не найдено по фильтру.</div>'}</section>`).join('');
+ ${g.items.length?(mode==='cat'?ORD.filter(s=>g.items.some(p=>p.s===s)).map(s=>`<div class="sub" style="color:${SEAS[s][2]}">● ${SEAS[s][0]}</div><div class="rail">${g.items.filter(p=>p.s===s).map(poster).join('')}</div>`).join(''):`<div class="rail${g.items.every(p=>p.past)?' mini':''}">${g.items.map(poster).join('')}</div>`):'<div class="empty">Ничего не найдено по фильтру.</div>'}${(mode==='season'?g.id==='g-fall':g.id==='g-mun')?ownHTML():''}</section>`).join('');
  const qv=$('#q')?.value||'';
- $('#navl').innerHTML=groups.map(g=>`<a href="#${g.id}" data-jump="${g.id}" style="--sc:${g.sc}"><i></i>${esc(g.t.replace(' 2026',''))}<sup>${g.items.length}</sup></a>`).join('')+`<a href="#local" data-jump="local" style="--sc:#64748b"><i></i>В Казахстане<sup>${LOCAL.length}</sup></a><input type="search" id="q" placeholder="Город, университет, программа…" aria-label="Поиск">`;
+ $('#navl').innerHTML=groups.map(g=>`<a href="#${g.id}" data-jump="${g.id}" style="--sc:${g.sc}"><i></i>${esc(g.t.replace(' 2026',''))}<sup>${g.items.length}</sup></a>`).join('')+`<input type="search" id="q" placeholder="Город, университет, программа…" aria-label="Поиск">`;
  const qi=$('#q');qi.value=qv;if(q)qi.focus();
  $('#cats').innerHTML=[['all','Все форматы']].concat(Object.entries(CAT).filter(([k])=>P.some(p=>p.c===k))).map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))}
 if(typeof TBA!=='undefined'&&TBA.length){$('#tba').hidden=false;$('#tbal').innerHTML=TBA.map(x=>`<div class="tb" style="--sc:${SEAS[x.s][2]}"><b>${esc(x.t)}</b><span class="tg">TBA</span><span><i>${esc(SEAS[x.s][0].replace(/ 20\d\d/,''))}</i>${x.m?' · '+esc(x.m):''}${x.pl?' · '+esc(x.pl):''}</span></div>`).join('');$('#tbawa').href='https://wa.me/77077903131?text='+encodeURIComponent('Здравствуйте! Хочу узнать первым о новых программах NOVA Academy.')}
-$('#locl').innerHTML=LOCAL.map(l=>{const d=pd(l.st),e=pd(l.en)||d;const done=e&&e<T;const now=d&&d<=T&&!done;return `<div class="lr${done?' done':''}"${l.id?` data-id="${l.id}" role="button" tabindex="0" style="cursor:pointer"`:''}><div class="dt">${esc(l.dt)}</div><div><b>${esc(l.t)}</b><span>${esc(l.sub)}${l.id?' · <u>'+(l.id==='nova-mun'?'открыть программу':'презентация Owlypia')+'</u>':''}</span></div><div class="r">${done?'прошёл':now?'идёт сейчас':d?'через '+dn(dd(d,T)):''}<br><span>${esc(l.r)}</span></div></div>`}).join('');
+if($('#locl'))$('#locl').innerHTML=LOCAL.map(l=>{const d=pd(l.st),e=pd(l.en)||d;const done=e&&e<T;const now=d&&d<=T&&!done;return `<div class="lr${done?' done':''}"${l.id?` data-id="${l.id}" role="button" tabindex="0" style="cursor:pointer"`:''}><div class="dt">${esc(l.dt)}</div><div><b>${esc(l.t)}</b><span>${esc(l.sub)}${l.id?' · <u>'+(l.id==='nova-mun'?'открыть программу':'презентация Owlypia')+'</u>':''}</span></div><div class="r">${done?'прошёл':now?'идёт сейчас':d?'через '+dn(dd(d,T)):''}<br><span>${esc(l.r)}</span></div></div>`}).join('');
 
 function schHTML(p){const sd=typeof SCH!=='undefined'&&SCH[p.id];if(!sd||!sd.length)return '';
  const it=x=>{const parts=x.a.split(' · ');return `<li class="${x.k==='meal'?'ml':x.k?'k k-'+x.k:''}${x.t?'':' nt'}">${x.t?`<time>${esc(x.t)}</time>`:''}<span>${esc(parts[0])}${parts.length>1?`<small>${esc(parts.slice(1).join(' · '))}</small>`:''}</span></li>`};
