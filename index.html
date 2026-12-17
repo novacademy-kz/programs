@@ -564,6 +564,32 @@ h1,h2,h3,.dsp{font-family:Nunito,Onest,sans-serif;font-weight:800;letter-spacing
 @media(max-width:760px){.fcols{display:none}.fboard .fr{grid-template-columns:74px 1fr auto;grid-template-areas:"t p s" "c d l";gap:2px 10px;padding:10px 6px}.fr .ft{grid-area:t}.fr .fp{grid-area:p}.fr .fc{grid-area:c;font-size:12px}.fr .fd{grid-area:d;font-size:12px}.fr .fl{grid-area:l;font-size:12px;justify-self:end}.fr .fs{grid-area:s;justify-self:end}.fboard{padding:14px 12px 8px}}
 .tbn{color:var(--mut);font-weight:500}
 #navl sup em{font-style:normal;opacity:.6;font-weight:600}
+/* v19: stacked winter badges + seasonal ambient animations */
+.pos .badges{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:calc(100% - 20px);z-index:2}
+.pos .badges .badge{position:static;max-width:none}
+.rail.mini .pos .badges .badge{font-size:10.5px;padding:2px 8px}
+@media(max-width:600px){.pos .badges{top:7px;right:7px;gap:3px}}
+.grp.sea{position:relative;overflow:hidden;isolation:isolate}
+.grp.sea>*:not(.fx){position:relative;z-index:1}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fx .lf,.fx .sn{position:absolute;top:-30px;width:calc(20px*var(--z));height:calc(20px*var(--z));animation:fxfall var(--d) linear var(--dl) infinite}
+.fx .lf svg{width:100%;height:100%;fill:var(--c);stroke:#0000001f;stroke-width:.6;opacity:.7}
+.fx .sn svg{width:100%;height:100%;fill:#60a5fa;opacity:.55}
+@keyframes fxfall{0%{top:-30px;transform:translateX(0) rotate(0)}50%{transform:translateX(var(--dx)) rotate(200deg)}100%{top:calc(100% + 30px);transform:translateX(0) rotate(400deg)}}
+.fx-spring .gb{position:absolute;bottom:0;width:3px;border-radius:3px 3px 0 0;background:linear-gradient(#4ade80,#16a34a);opacity:.55;transform-origin:bottom center;transform:scaleY(0) rotate(var(--r));animation:fxgrow 1.6s ease-out var(--dl) forwards,fxsway 4s ease-in-out calc(var(--dl) + 1.6s) infinite alternate}
+.fx-spring .sd{position:absolute;bottom:0;width:22px;height:38px;transform-origin:bottom center;transform:scaleY(0);animation:fxgrow 2s ease-out 1.2s forwards}
+.fx-spring .sd svg{width:100%;height:100%}
+@keyframes fxgrow{to{transform:scaleY(1) rotate(var(--r,0deg))}}
+@keyframes fxsway{from{transform:scaleY(1) rotate(var(--r))}to{transform:scaleY(1) rotate(calc(var(--r) * -1))}}
+.fx-summer .sun{position:absolute;top:-70px;right:-70px;width:240px;height:240px;opacity:.55}
+.fx-summer .sun svg{width:100%;height:100%}
+.fx-summer .sun circle{fill:#facc15;filter:drop-shadow(0 0 24px #fde047)}
+.fx-summer .sun .rays{fill:#fbbf24;transform-origin:100px 100px;animation:fxspin 40s linear infinite}
+.fx-summer .sun circle{animation:fxglow 4s ease-in-out infinite alternate}
+@keyframes fxspin{to{transform:rotate(360deg)}}
+@keyframes fxglow{from{opacity:.85}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fx .lf,.fx .sn{display:none}.fx-spring .gb,.fx-spring .sd{animation:none;transform:none}.fx-summer .sun .rays,.fx-summer .sun circle{animation:none}}
+@media(max-width:600px){.fx .lf:nth-child(n+6),.fx .sn:nth-child(n+10){display:none}.fx-summer .sun{width:170px;height:170px;top:-55px;right:-55px}}
 </style>
 </head>
 <body>
@@ -746,10 +772,10 @@ try{mode=localStorage.getItem('nova-mode')||'season'}catch(e){}
 const hay=p=>[p.t,p.pl,(p.unis||[]).join(' '),CITY[p.code]?.[2],CAT[p.c],SEAS[p.s][0]].join(' ').toLowerCase();
 const TIC={tour:'<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2v3.6L12 19.5l6.8-3.7v-3.6L12 15.9l-6.8-3.7z"/></svg>',mun:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1 0 2.4 2 3 5H9c.6-3 2-5 3-5zM4.3 10h2.8a17 17 0 0 0 0 4H4.3a8 8 0 0 1 0-4zm4.8 0h5.8a15 15 0 0 1 0 4H9.1a15 15 0 0 1 0-4zm7.8 0h2.8a8 8 0 0 1 0 4h-2.8a17 17 0 0 0 0-4zM9 15h6c-.6 3-2 5-3 5s-2.4-2-3-5z"/></svg>',oly:'<svg viewBox="0 0 24 24"><path d="M7 2h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15v3h4v3H7v-3h4v-3a5 5 0 0 1-3.4-3A5 5 0 0 1 3 7V4h4V2zm0 4H5v1a3 3 0 0 0 2 2.8V6zm10 0v3.8A3 3 0 0 0 19 7V6h-2z"/></svg>',lang:'<svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4 5v2h8V8H8zm0 3v2h5v-2H8z"/></svg>',acad:'<svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3zm3 6v2h8V9H8zm0 4v2h8v-2H8zm0 4v2h5v-2H8z"/></svg>',par:'<svg viewBox="0 0 24 24"><path d="M8 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm8 1a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2 19c0-3.3 2.7-6 6-6s6 2.7 6 6v1H2v-1zm13.5 1v-1c0-1.6-.5-3-1.4-4.2A5 5 0 0 1 22 19v1h-6.5z"/></svg>'};
 function poster(p){
- const badge=p.past?'':p.s==='winter'?`<span class="badge">${tt('набор завершён','enrolment closed')}</span>`:p.left!=null?`<span class="badge${p.left<=45?' hot':''}">${tt('через ','in ')}${dn(p.left)}</span>`:`<span class="badge${p.priv?' priv':''}">${esc(p.dt||tt('дата уточняется','date TBC'))}</span>`;
+ const badge=p.past?'':p.s==='winter'?`<span class="badges"><span class="badge">${tt('набор завершён','enrolment closed')}</span>${p.priv?`<span class="badge">${tt('по частному запросу','on private request')}</span>`:''}</span>`:p.left!=null?`<span class="badge${p.left<=45?' hot':''}">${tt('через ','in ')}${dn(p.left)}</span>`:`<span class="badge${p.priv?' priv':''}">${esc(p.dt||tt('дата уточняется','date TBC'))}</span>`;
  const inner=p.cover?`<img src="${p.cover}" alt="" loading="lazy">`:`${art(p)}<span class="code2">${p.code}</span><div class="cap">${esc(CITY[p.code]?.[2]||'')}</div>`;
  return `<button class="pc${p.past?' past':''}" data-id="${p.id}"><div class="pos${p.cover?'':' soon'}" style="--a:${p.col[0]};--b:${p.col[1]};--ang:${p.ang};--sc:${SEAS[p.s][2]}">${inner}${badge}${p.decks.length?`<span class="deck">▶ ${tt('презентация','presentation')}</span>`:''}${p.price?`<span class="prc">${esc(p.price)}</span>`:''}${p.past?`<div class="sold done">✓ ${tt(p.local?'Конференция завершена':'Поездка завершена',p.local?'Conference completed':'Trip completed')}</div>`:''}</div>
- <div class="stub" style="--sc:${SEAS[p.s][2]}">${p.code&&p.code!=='ALA'?`<div class="rt"><span>ALA</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i><span>${p.code}</span><small>${esc(CITY[p.code]?.[2]||'')}</small></div>`:''}<span class="ptype t-${p.c}">${TIC[p.c]||''}${esc(p.tag||CTAG[p.c]||'')}</span><div class="ttl">${esc(p.t)}</div>${!p.past&&p.dl&&pd(p.dl)>=T?`<div class="dlb" style="padding:0 2px">${tt('Регистрация до','Register by')} ${fmt(pd(p.dl))}</div>`:!p.past&&p.reg&&pd(p.reg)>=T?`<div class="dlb" style="padding:0 2px">${tt('Ранняя цена до','Early price until')} ${fmt(pd(p.reg))}</div>`:''}<div class="meta"><span>${esc(when(p))}</span>${p.price?(p.past?`<span class="p">${esc(p.price)}</span>`:''):(p.priv?'':`<span class="p na">${tt('цена уточняется','fee TBC')}</span>`)}</div></div></button>`}
+ <div class="stub" style="--sc:${SEAS[p.s][2]}">${p.code&&p.code!=='ALA'?`<div class="rt"><span>ALA</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i><span>${p.code}</span><small>${esc(CITY[p.code]?.[2]||'')}</small></div>`:''}<span class="ptype t-${p.c}">${TIC[p.c]||''}${esc(p.tag||CTAG[p.c]||'')}</span><div class="ttl">${esc(p.t)}</div>${!p.past&&p.dl&&pd(p.dl)>=T?`<div class="dlb" style="padding:0 2px">${tt('Регистрация до','Register by')} ${fmt(pd(p.dl))}</div>`:!p.past&&p.reg&&pd(p.reg)>=T?`<div class="dlb" style="padding:0 2px">${tt('Ранняя цена до','Early price until')} ${fmt(pd(p.reg))}</div>`:''}<div class="meta"><span>${p.priv?'':esc(when(p))}</span>${p.price?(p.past?`<span class="p">${esc(p.price)}</span>`:''):(p.priv?'':`<span class="p na">${tt('цена уточняется','fee TBC')}</span>`)}</div></div></button>`}
 const ready=p=>!!(p.price&&p.decks.length);
 /* summer: USA → UK → Ireland/Europe → Asia, then by date; Owlypia USA and UK side by side */
 const REG=c=>({NYC:0,LAX:0,WAS:0,SAN:0,LON:1,DUB:2,GVA:2,EUR:2,ITA:2,MIL:2})[c]??3;
@@ -768,13 +794,21 @@ function tickHTML(){const L=TR.filter(p=>(p.s==='spring'||p.s==='summer')&&ready
  const st=p=>p.reg&&pd(p.reg)>=T?`<span class="fs early">${tt('ранняя цена до ','early price ')}${fmt(pd(p.reg))}</span>`:p.left<=100?`<span class="fs hot"><i></i>${tt('идёт набор','boarding')}</span>`:`<span class="fs open"><i></i>${tt('набор открыт','open')}</span>`;
  const rows=L.map(p=>`<button class="fr" data-id="${p.id}"><span class="ft">${esc(fmt(p.sd))}</span><span class="fc">ALA → ${esc(p.code)}</span><span class="fd">${esc(CITY[p.code]?.[2]||'')}</span><span class="fp">${esc(p.t)}</span><span class="fl">${tt('через ','in ')}${dn(p.left)}</span>${st(p)}</button>`).join('');
  return `<div class="fboard" role="region" aria-label="${tt('Табло вылетов','Departures board')}"><div class="fh"><b>✈ ${tt('Вылеты 2027 · идёт набор','Departures 2027 · now enrolling')}</b><span>${tt('количество мест в группах ограничено','places in each group are limited')}</span></div><div class="fcols" aria-hidden="true"><span>${tt('Дата','Date')}</span><span>${tt('Рейс','Route')}</span><span>${tt('Город','City')}</span><span>${tt('Программа','Programme')}</span><span>${tt('До вылета','Departs')}</span><span>${tt('Статус','Status')}</span></div><div class="frs">${rows}</div></div>`}
+function fxHTML(s){let h='',n;const R=i=>((i*9301+49297)%233280)/233280;
+ const leaf='<svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 21 3c-1 10-7 16-16 16zm0 0 8-8"/></svg>',flake='<svg viewBox="0 0 24 24"><path d="M11 2h2v5l3-2 1 1.7-4 2.5V11h2.8l2.5-4 1.7 1-2 3H22v2h-5l2 3-1.7 1-2.5-4H13v2.8l4 2.5-1 1.7-3-2v5h-2v-5l-3 2-1-1.7 4-2.5V13H8.2l-2.5 4L4 16l2-3H2v-2h5L5 8l1.7-1 2.5 4H11V8.2L7 5.7 8 4l3 2z"/></svg>';
+ if(s==='fall'){for(let i=0;i<13;i++){const a=R(i+3),c=R(i+11);h+=`<i class="lf" style="left:${(a*96).toFixed(1)}%;--d:${(11+c*8).toFixed(1)}s;--dl:${(-a*14).toFixed(1)}s;--dx:${((c-.5)*120).toFixed(0)}px;--c:${['#ea580c','#f59e0b','#c2410c','#facc15'][i%4]};--z:${(.7+c*.6).toFixed(2)}">${leaf}</i>`}}
+ if(s==='winter'){for(let i=0;i<16;i++){const a=R(i+5),c=R(i+17);h+=`<i class="sn" style="left:${(a*98).toFixed(1)}%;--d:${(9+c*9).toFixed(1)}s;--dl:${(-a*16).toFixed(1)}s;--dx:${((c-.5)*60).toFixed(0)}px;--z:${(.45+c*.7).toFixed(2)}">${flake}</i>`}}
+ if(s==='spring'){let g='';for(let i=0;i<48;i++){const a=R(i+7),x=(i/48*100+a*1.5).toFixed(1),hh=(10+a*22).toFixed(0);g+=`<i class="gb" style="left:${x}%;height:${hh}px;--dl:${(a*1.2).toFixed(2)}s;--r:${((a-.5)*14).toFixed(0)}deg"></i>`}
+  for(const x of [12,47,83])g+=`<i class="sd" style="left:${x}%"><svg viewBox="0 0 24 40"><path d="M12 40V14" stroke="#16a34a" stroke-width="2" fill="none"/><path d="M12 14c-4 0-6 4-5 8 3-1 5-4 5-8zm0 0c4 0 6 4 5 8-3-1-5-4-5-8z" fill="#f8fafc" stroke="#cbd5e1" stroke-width=".8"/><path d="M12 30c-3-4-7-4-9-3 3 3 6 4 9 3z" fill="#22c55e"/></svg></i>`;h=g}
+ if(s==='summer'){h='<i class="sun"><svg viewBox="0 0 200 200"><g class="rays">'+Array.from({length:12},(_,k)=>`<rect x="97" y="6" width="6" height="34" rx="3" transform="rotate(${k*30} 100 100)"/>`).join('')+'</g><circle cx="100" cy="100" r="44"/></svg></i>'}
+ return h?`<div class="fx fx-${s}" aria-hidden="true">${h}</div>`:''}
 function render(){
  const L=TR.filter(p=>(cat==='all'||p.c===cat)&&(!q||hay(p).includes(q)));
  let groups;
  if(mode==='season')groups=ORD.map(s=>({id:'g-'+s,t:SEAS[s][0],sub:SEAS[s][1],sc:SEAS[s][2],items:L.filter(p=>p.s===s).sort(byDate)}));
  else groups=Object.keys(CAT).map(c=>({id:'g-'+c,t:CAT[c],sc:'var(--ink)',items:L.filter(p=>p.c===c).sort(byDate)}));
  groups=groups.filter(g=>g.items.length||mode==='season');
- $('#out').innerHTML=groups.map(g=>`<section class="grp${mode==='season'?' sea':''}" id="${g.id}" style="--sc:${g.sc}"><div class="sh2" style="--sc:${g.sc}"><span class="dot"></span><h2>${esc(g.t)}</h2><p>${g.sub?esc(g.sub)+' · ':''}${g.items.length} ${npr(g.items.length)}${tbN(g)?` <span class="tbn">(+${tbN(g)} ${tt('ожидаются','coming soon')})</span>`:''}</p></div>
+ $('#out').innerHTML=groups.map(g=>`<section class="grp${mode==='season'?' sea':''}" id="${g.id}" style="--sc:${g.sc}">${mode==='season'?fxHTML(g.id.slice(2)):''}<div class="sh2" style="--sc:${g.sc}"><span class="dot"></span><h2>${esc(g.t)}</h2><p>${g.sub?esc(g.sub)+' · ':''}${g.items.length} ${npr(g.items.length)}${tbN(g)?` <span class="tbn">(+${tbN(g)} ${tt('ожидаются','coming soon')})</span>`:''}</p></div>
  ${g.items.length?(mode==='cat'?ORD.filter(s=>g.items.some(p=>p.s===s)).map(s=>`<div class="sub" style="color:${SEAS[s][2]}">● ${SEAS[s][0]}</div><div class="rail">${g.items.filter(p=>p.s===s).map(poster).join('')}</div>`).join(''):`<div class="rail${g.items.every(p=>p.past)||(mode==='season'&&g.id==='g-winter')?' mini':''}">${g.items.map(poster).join('')}</div>`):`<div class="empty">${tt('По выбранному фильтру программ нет.','No programmes match this filter.')}</div>`}${tbaHTML(g)}${(mode==='season'?g.id==='g-fall':g.id==='g-mun')?ownHTML():''}</section>${mode==='season'&&g.id==='g-winter'?tickHTML():''}`).join('');
  const qv=$('#q')?.value||'';
  $('#navl').innerHTML=groups.map(g=>`<a href="#${g.id}" data-jump="${g.id}" style="--sc:${g.sc}"><i></i>${esc(g.t.replace(' 2026',''))}<sup>${g.items.length}${tbN(g)?`<em> (+${tbN(g)})</em>`:''}</sup></a>`).join('')+`<input type="search" id="q" placeholder="${tt('Город, университет, программа…','City, university, programme…')}" aria-label="${tt('Поиск','Search')}">`;
