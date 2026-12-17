@@ -899,7 +899,7 @@ const tDay=s=>EN?String(s).replace(/[а-я]+/g,m=>{const i=MRU.indexOf(m);return
 const when=p=>{const a=pd(p.st),b=pd(p.en);if(!a)return p.dt||tt('дата уточняется','date TBC');return (a.getMonth()===b.getMonth()?a.getDate():fmt(a))+' – '+fmt(b)};
 const ORD=['fall','winter','spring','summer'];
 P.forEach((p,i)=>{p.sd=pd(p.st);p.ed=pd(p.en);p.past=p.ed?p.ed<T:p.s==='fall';p.left=p.sd&&!p.past?dd(p.sd,T):null;
- p.col=SEAS[p.s][4];p.ang=(150+(i*23)%60)+'deg';p.cover=DK[p.id]?`decks/${p.id}/cover.jpg`:null;
+ p.col=SEAS[p.s][4];p.ang=(150+(i*23)%60)+'deg';p.cover=DK[p.id]?`decks/${p.id}/${p.id==='owlypia-global'?'cover2':'cover'}.jpg`:null;
  p.decks=DK[p.id]?[{k:p.id,n:DK[p.id],l:EN?'in Russian':p.extra?'Русский':''}].concat(p.extra||[]):[]});
 const NN=k=>String(k+1).padStart(2,'0');
 let hseed=0;const rnd=()=>{hseed=(hseed*9301+49297)%233280;return hseed/233280};
