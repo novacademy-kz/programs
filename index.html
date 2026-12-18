@@ -1033,7 +1033,7 @@ function sumSplit(g){const parts=[[x=>!COMP(x.c),tt('Образовательн�
  return parts.map(([f,h,s,k])=>{const it=g.items.filter(f),tb=tbaHTML(g,f);if(!it.length&&!tb)return'';return `<div class="ssub ssub-${k}"><h3>${h}</h3><span>${s}</span></div>${it.length?`<div class="rail">${it.map(poster).join('')}</div>`:''}${tb}`}).join('')}
 const GSZ={s:['Малая группа · до 10','Small group · up to 10'],l:['Большая группа · от 25','Large group · 25+']};const GSS={s:['до 10','≤10'],l:['25+','25+']};
 const GIC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19c.6-3.4 3.1-5.4 6.2-5.4s5.6 2 6.2 5.4z"/><circle cx="16.8" cy="9" r="2.6"/><path d="M15.4 13.9c.5-.1 1-.2 1.5-.2 2.6 0 4.6 1.7 5.1 4.6h-4.6c-.3-1.8-1-3.3-2-4.4z"/></svg>';
-function gszHTML(p){const g=GSS[p.gs],f=GSZ[p.gs];return g?`<span class="gsz gsz-${p.gs}" title="${tt(f[0],f[1])}">${GIC}${tt(g[0],g[1])}</span>`:''}
+function gszHTML(p){return'';const g=GSS[p.gs],f=GSZ[p.gs];return g?`<span class="gsz gsz-${p.gs}" title="${tt(f[0],f[1])}">${GIC}${tt(g[0],g[1])}</span>`:''}
 function tickHTML(){const L=TR.filter(p=>(p.s==='spring'||p.s==='summer')&&ready(p)&&p.left!=null).sort((a,b)=>a.sd-b.sd);if(!L.length)return'';
  const head=`<span class="tk"><b>⚠ ${tt('Идёт набор','Now enrolling')}</b></span><span class="tk">${tt('Весна и лето 2027','Spring & summer 2027')}</span><span class="tk">${tt('Места ограничены','Limited places')}</span>`;
  const it=L.map(p=>`<button class="tk" data-id="${p.id}"><b>${esc(p.t)}</b>&nbsp;· ${p.reg&&pd(p.reg)>=T?tt('ранняя цена до ','early price until ')+fmt(pd(p.reg)):tt('вылет ','departs ')+fmt(p.sd)}</button>`).join('');
