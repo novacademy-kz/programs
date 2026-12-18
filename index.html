@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Google Analytics: only on the public site */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(location.hostname==='programs.novacademy.kz'){(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-G0VM8M58EY';document.head.appendChild(s)})();gtag('js',new Date());gtag('config','G-G0VM8M58EY')}
+function track(ev,p){try{if(location.hostname==='programs.novacademy.kz')gtag('event',ev,p||{})}catch(e){}}
+</script>
 <title>NOVA Academy — программы</title>
 <meta name="description" content="Образовательные поездки для школьников от NOVA Academy: кампус-туры, Model UN, олимпиады и летние школы по всему миру. Даты, цены, программы и презентации.">
 <meta name="theme-color" content="#0a1230">
@@ -1061,7 +1067,7 @@ function schHTML(p){const sd=typeof SCH!=='undefined'&&SCH[p.id];if(!sd||!sd.len
  return `<h3 class="t">${p.past?tt('Программа по дням','Day-by-day programme'):tt('Расписание по дням','Day-by-day schedule')}</h3><p class="schn">${p.past?'':tt('Расписание предварительное: время и порядок мероприятий могут уточняться. ','Provisional schedule: times and order of activities may change. ')}${tt('Прокрутите вправо, чтобы увидеть следующие дни →','Scroll sideways to see the following days →')}</p>${sd.some(d=>d.i.some(x=>x.k&&x.k!=='meal'))?`<div class="klg"><span class="k-les">${tt('занятия','classes')}</span><span class="k-exc">${tt('экскурсии','excursions')}</span><span class="k-eve">${tt('вечерняя программа','evening programme')}</span></div>`:''}<div class="sched" style="--sc:${SEAS[p.s][2]}" tabindex="0" aria-label="${tt('Расписание по дням','Day-by-day schedule')}">${sd.map((d,i)=>`<section class="sd"><header><b>${tt('День','Day')} ${i+1}</b><span>${esc(tDay(d.d))}, ${esc(EN?WDE[d.w]||d.w:d.w)}</span>${d.c?`<em>${esc(EN&&typeof CITYE!=='undefined'&&CITYE[d.c]||d.c)}</em>`:''}</header><ol>${d.i.map(it).join('')}</ol></section>`).join('')}</div>`}
 /* --- program sheet --- */
 const sh=$('#sheet'),pn=$('#panel');let lastFocus=null,cur=null;
-function open(id){const p=P.find(x=>x.id===id);if(!p)return;cur=p;if(!sh.classList.contains('on'))lastFocus=document.activeElement;
+function open(id){const p=P.find(x=>x.id===id);if(!p)return;track('view_programme',{programme_id:p.id,programme_name:p.t,season:p.s});cur=p;if(!sh.classList.contains('on'))lastFocus=document.activeElement;
  const left=x=>EN?' · '+dn(x)+' left':' · ещё '+dn(x);
  const f=[p.priv?[tt('Формат','Format'),tt('по частному запросу','on private request'),1]:null,[p.past?tt('Статус','Status'):p.local?tt('До начала','Starts in'):tt('До вылета','Departure in'),p.past?tt('программа завершена','programme completed'):p.left!=null?dn(p.left):tt('дата уточняется','date TBC'),1],GSZ[p.gs]?[tt('Формат группы','Group size'),tt(GSZ[p.gs][0],GSZ[p.gs][1])]:null,[tt('Даты','Dates'),when(p)+(p.sd?' '+p.sd.getFullYear():'')],[tt('Длительность','Duration'),p.days?dn(p.days):''],[tt('Стоимость','Fee'),p.price,1],[tt('Другой тариф','Alternative fare'),p.price2],[tt('Возраст','Age'),p.age],[tt('Регистрация до','Register by'),p.dl&&pd(p.dl)>=T?fmt(pd(p.dl))+left(dd(pd(p.dl),T)):''],[tt('Ранняя цена до','Early price until'),p.reg&&pd(p.reg)>=T?fmt(pd(p.reg))+left(dd(pd(p.reg),T)):'']].filter(x=>x&&x[1]&&!(p.priv&&(x[0]===tt('До вылета','Departure in')||x[0]===tt('Даты','Dates'))));
  const li=a=>a.map(i=>`<li>${esc(i)}</li>`).join('');
@@ -1103,6 +1109,8 @@ function parentMsg(p){const L=[],y=p.sd?' '+p.sd.getFullYear():'';
  L.push('');L.push(tt('На протяжении всей программы группу сопровождают кураторы NOVA Academy. Количество мест ограничено — свяжитесь с нами, чтобы получить презентацию и консультацию.','NOVA Academy curators accompany the group throughout the programme. Places are limited — contact us for the presentation and a consultation.'));
  L.push('');L.push('WhatsApp: +7 707 790 31 31');L.push('Instagram: @novacademy.kz');return L.join('\n')}
 
+/* --- analytics: WhatsApp clicks & language --- */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a)track('whatsapp_click',{place:a.classList.contains('wafab')?'floating':a.closest('.sheet')?'programme':a.classList.contains('wabtn')?'coming_soon':'other',programme_id:a.closest('.sheet')&&cur?cur.id:''});const l=e.target.closest('[data-lang]');if(l)track('switch_language',{lang:l.dataset.lang})},true);
 /* --- photo gallery --- */
 const GAL=[
  ['hmundubai','f','Harvard Model UN · Дубай','Harvard Model UN · Dubai'],
@@ -1132,7 +1140,7 @@ function galInit(){const g=$('#gal');if(!g)return;
  const bm=$('#galm');bm.hidden=false;bm.textContent=tt('Показать все фото','Show all photos')+' ('+GAL.length+')';
  const v=g.querySelector('video');if(v){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if('IntersectionObserver' in window&&!rm)new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.35}).observe(v)}}
-function gOpen(i){GM=GAL.map(x=>tt(x[2],x[3]));$('#vt').textContent=GM[i];
+function gOpen(i){track('open_photo',{photo:GAL[i]&&GAL[i][0]});GM=GAL.map(x=>tt(x[2],x[3]));$('#vt').textContent=GM[i];
  tr.innerHTML=GAL.map(([k,c],j)=>`<div class="slide">${c==='v'?`<video src="photos/${k}.mp4" poster="photos/${k}.jpg" controls playsinline preload="metadata"></video>`:`<img src="photos/${k}.jpg" alt="${esc(GM[j])}" loading="${Math.abs(j-i)<2?'eager':'lazy'}">`}</div>`).join('');
  vw.classList.add('on');requestAnimationFrame(()=>{tr.scrollTo({left:i*tr.clientWidth});vCount()});vw.querySelector('[data-vclose]').focus()}
 
@@ -1140,7 +1148,7 @@ function gOpen(i){GM=GAL.map(x=>tt(x[2],x[3]));$('#vt').textContent=GM[i];
 const vw=$('#viewer'),tr=$('#track');
 const vIdx=()=>Math.round(tr.scrollLeft/(tr.clientWidth||1));
 const vCount=()=>{$('#vc').textContent=(vIdx()+1)+' / '+tr.children.length;if(GM)$('#vt').textContent=GM[vIdx()]||''};
-function vOpen(di,i){if(!cur)return;GM=null;const d=cur.decks[di];$('#vt').textContent=cur.t+(d.l?' · '+d.l:'');tr.innerHTML=Array.from({length:d.n},(_,k)=>`<div class="slide"><img src="decks/${d.k}/${NN(k)}.jpg" alt="${tt('Слайд','Slide')} ${k+1}" loading="${Math.abs(k-i)<3?'eager':'lazy'}"></div>`).join('');
+function vOpen(di,i){if(!cur)return;track('open_presentation',{programme_id:cur.id,programme_name:cur.t});GM=null;const d=cur.decks[di];$('#vt').textContent=cur.t+(d.l?' · '+d.l:'');tr.innerHTML=Array.from({length:d.n},(_,k)=>`<div class="slide"><img src="decks/${d.k}/${NN(k)}.jpg" alt="${tt('Слайд','Slide')} ${k+1}" loading="${Math.abs(k-i)<3?'eager':'lazy'}"></div>`).join('');
  vw.classList.add('on');requestAnimationFrame(()=>{tr.scrollTo({left:i*tr.clientWidth});vCount()});vw.querySelector('[data-vclose]').focus()}
 function vClose(){vw.classList.remove('on');tr.innerHTML='';GM=null}
 function vStep(d){tr.scrollTo({left:(vIdx()+d)*tr.clientWidth,behavior:'smooth'})}
@@ -1157,7 +1165,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-mjump]')){$('#mailh').scrollIntoView({behavior:'smooth',block:'start'});return}
  const mc=e.target.closest('[data-mcopy]');if(mc){const tx=$('#mtxt').innerText;const ok=()=>{mc.textContent=tt('Скопировано ✓','Copied ✓');setTimeout(()=>{mc.textContent=tt('Скопировать описание','Copy summary')},2500)};const fb=()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()};navigator.clipboard?navigator.clipboard.writeText(tx).then(ok,fb):fb();return}
  const mg=e.target.closest('[data-msg]');if(mg){const t=parentMsg(P.find(x=>x.id===mg.dataset.msg));const box=$('#msgbox');box.innerHTML='';const ta=document.createElement('textarea');ta.className='msg';ta.value=t;ta.rows=Math.min(18,t.split('\n').length+1);box.appendChild(ta);navigator.clipboard.writeText(t).then(()=>{$('#cpn').textContent=tt('Сообщение скопировано — вставьте в WhatsApp. Текст можно поправить ниже.','Message copied — paste it into WhatsApp. You can edit the text below.')},()=>{ta.select();$('#cpn').textContent=tt('Выделите текст ниже и скопируйте.','Select the text below and copy it.')});return}
- const c=e.target.closest('[data-copy]');if(c){const u=location.href.split('#')[0]+'#'+c.dataset.copy;const pp=P.find(x=>x.id===c.dataset.copy);if(navigator.share){navigator.share({title:'NOVA Academy — '+(pp?pp.t:''),url:u}).catch(()=>{});return}navigator.clipboard.writeText(u).then(()=>{$('#cpn').textContent=tt('Ссылка скопирована.','Link copied.')},()=>{$('#cpn').textContent=u});return}
+ const c=e.target.closest('[data-copy]');if(c){const u=location.href.split('#')[0]+'#'+c.dataset.copy;const pp=P.find(x=>x.id===c.dataset.copy);if(navigator.share){track('share_programme',{programme_id:pp?pp.id:'',method:'native'});navigator.share({title:'NOVA Academy — '+(pp?pp.t:''),url:u}).catch(()=>{});return}(track('share_programme',{programme_id:pp?pp.id:'',method:'copy'}),navigator.clipboard.writeText(u)).then(()=>{$('#cpn').textContent=tt('Ссылка скопирована.','Link copied.')},()=>{$('#cpn').textContent=u});return}
  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView();return}
  const m=e.target.closest('[data-mode]');if(m){mode=m.dataset.mode;try{localStorage.setItem('nova-mode',mode)}catch(x){}render();return}
  const k=e.target.closest('[data-cat]');if(k){cat=k.dataset.cat;render();return}
