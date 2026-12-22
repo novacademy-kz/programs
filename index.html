@@ -672,6 +672,7 @@ html{overflow-x:clip}
 .rail.mini .pc:not(.past) .prc{display:block}
 .meta .p{color:#15803d!important}
 .tprice{color:#15803d!important}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:9999;max-width:min(92vw,520px);padding:12px 18px;border-radius:12px;background:#0f1a3a;color:#fff;font:600 14px/1.35 Onest,Nunito,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;word-break:break-word;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}@media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -913,6 +914,7 @@ const CC={NYC:'us',WAS:'us',SAN:'us',LAX:'us',BOS:'us',HOU:'us',DAV:'us',LON:'gb
 const _fc={};
 function flag(p){if(!p||p.s!=='summer')return'';const k=CCX[p.id]||CC[p.code];if(!k||!FLG[k])return'';return _fc[k]||(_fc[k]=`<span class="flg" aria-hidden="true"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice">${FLG[k]()}</svg></span>`)}
 
+function toast(m,ms){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||2600)}
 const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const n0=new Date();const T=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
 const dd=(a,b)=>Math.round((a-b)/864e5);
@@ -1165,7 +1167,12 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-mjump]')){$('#mailh').scrollIntoView({behavior:'smooth',block:'start'});return}
  const mc=e.target.closest('[data-mcopy]');if(mc){const tx=$('#mtxt').innerText;const ok=()=>{mc.textContent=tt('Скопировано ✓','Copied ✓');setTimeout(()=>{mc.textContent=tt('Скопировать описание','Copy summary')},2500)};const fb=()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()};navigator.clipboard?navigator.clipboard.writeText(tx).then(ok,fb):fb();return}
  const mg=e.target.closest('[data-msg]');if(mg){const t=parentMsg(P.find(x=>x.id===mg.dataset.msg));const box=$('#msgbox');box.innerHTML='';const ta=document.createElement('textarea');ta.className='msg';ta.value=t;ta.rows=Math.min(18,t.split('\n').length+1);box.appendChild(ta);navigator.clipboard.writeText(t).then(()=>{$('#cpn').textContent=tt('Сообщение скопировано — вставьте в WhatsApp. Текст можно поправить ниже.','Message copied — paste it into WhatsApp. You can edit the text below.')},()=>{ta.select();$('#cpn').textContent=tt('Выделите текст ниже и скопируйте.','Select the text below and copy it.')});return}
- const c=e.target.closest('[data-copy]');if(c){const u=location.href.split('#')[0]+'#'+c.dataset.copy;const pp=P.find(x=>x.id===c.dataset.copy);if(navigator.share){track('share_programme',{programme_id:pp?pp.id:'',method:'native'});navigator.share({title:'NOVA Academy — '+(pp?pp.t:''),url:u}).catch(()=>{});return}(track('share_programme',{programme_id:pp?pp.id:'',method:'copy'}),navigator.clipboard.writeText(u)).then(()=>{$('#cpn').textContent=tt('Ссылка скопирована.','Link copied.')},()=>{$('#cpn').textContent=u});return}
+ const c=e.target.closest('[data-copy]');if(c){const u=location.href.split('#')[0]+'#'+c.dataset.copy;const pp=P.find(x=>x.id===c.dataset.copy);const pid=pp?pp.id:'';
+  const copy=()=>{track('share_programme',{programme_id:pid,method:'copy'});const ok=()=>{toast(tt('Ссылка на программу скопирована','Programme link copied'))};
+   const old=()=>{try{const t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:-99px;opacity:0';document.body.appendChild(t);t.select();const r=document.execCommand('copy');t.remove();if(r){ok();return}}catch(_){}toast(tt('Скопируйте ссылку: ','Copy this link: ')+u,6000)};
+   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,old);else old()};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){track('share_programme',{programme_id:pid,method:'native'});navigator.share({title:'NOVA Academy — '+(pp?pp.t:''),url:u}).catch(err=>{if(!err||err.name!=='AbortError')copy()});return}
+  copy();return}
  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView();return}
  const m=e.target.closest('[data-mode]');if(m){mode=m.dataset.mode;try{localStorage.setItem('nova-mode',mode)}catch(x){}render();return}
  const k=e.target.closest('[data-cat]');if(k){cat=k.dataset.cat;render();return}
