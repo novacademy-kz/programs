@@ -673,6 +673,14 @@ html{overflow-x:clip}
 .meta .p{color:#15803d!important}
 .tprice{color:#15803d!important}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:9999;max-width:min(92vw,520px);padding:12px 18px;border-radius:12px;background:#0f1a3a;color:#fff;font:600 14px/1.35 Onest,Nunito,sans-serif;box-shadow:0 10px 30px #0005;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;word-break:break-word;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+/* v31: spring — centred last row (4+2 / 3+3) */
+.rail.ctr{display:flex;flex-wrap:wrap;justify-content:center;--n:4}
+.rail.ctr>.pc{flex:0 0 calc((100% - (var(--n) - 1)*16px)/var(--n));min-width:0}
+@media(max-width:1060px){.rail.ctr{--n:3}}
+@media(max-width:780px){.rail.ctr{--n:2}}
+@media(max-width:600px){.rail.ctr>.pc{flex-basis:calc((100% - 10px)/2)}}
+.grp.sea .rail.ctr>.pc{flex-basis:calc((100% - (var(--n) - 1)*12px)/var(--n))}
+@media(max-width:600px){.grp.sea .rail.ctr>.pc{flex-basis:calc((100% - 10px)/2)}}
 </style>
 </head>
 <body>
@@ -1057,7 +1065,7 @@ function render(){
  else groups=Object.keys(CAT).map(c=>({id:'g-'+c,t:CAT[c],sc:'var(--ink)',items:L.filter(p=>p.c===c).sort(byDate)}));
  groups=groups.filter(g=>g.items.length||mode==='season');
  $('#out').innerHTML=groups.map(g=>`<section class="grp${mode==='season'?' sea':''}" id="${g.id}" style="--sc:${g.sc}">${mode==='season'?fxHTML(g.id.slice(2)):''}<div class="sh2" style="--sc:${g.sc}"><span class="dot"></span><h2>${esc(g.t)}</h2><p>${g.sub?esc(g.sub)+' · ':''}${g.items.length} ${npr(g.items.length)}${tbN(g)?` <span class="tbn">(+${tbN(g)} ${tt('ожидаются','coming soon')})</span>`:''}</p></div>
- ${g.items.length?(mode==='cat'?ORD.filter(s=>g.items.some(p=>p.s===s)).map(s=>`<div class="sub" style="color:${SEAS[s][2]}">● ${SEAS[s][0]}</div><div class="rail">${g.items.filter(p=>p.s===s).map(poster).join('')}</div>`).join(''):(mode==='season'&&g.id==='g-summer'?sumSplit(g):`<div class="rail${g.items.every(p=>p.past)||(mode==='season'&&g.id==='g-winter')?' mini':''}">${g.items.map(poster).join('')}</div>${tbaHTML(g)}`)):`<div class="empty">${tt('По выбранному фильтру программ нет.','No programmes match this filter.')}</div>${tbaHTML(g)}`}${(mode==='season'?g.id==='g-fall':g.id==='g-mun')?ownHTML():''}</section>${mode==='season'&&g.id==='g-winter'?tickHTML():''}`).join('');
+ ${g.items.length?(mode==='cat'?ORD.filter(s=>g.items.some(p=>p.s===s)).map(s=>`<div class="sub" style="color:${SEAS[s][2]}">● ${SEAS[s][0]}</div><div class="rail">${g.items.filter(p=>p.s===s).map(poster).join('')}</div>`).join(''):(mode==='season'&&g.id==='g-summer'?sumSplit(g):(mode==='season'&&g.id==='g-spring'?`<div class="rail ctr">${[...g.items].sort((x,y)=>{const O=['china-hk-spring','japan-korea','ivy','uk-parents','ymun-sg','limun'],i=O.indexOf(x.id),j=O.indexOf(y.id);return (COMP(x.c)-COMP(y.c))||((i<0?99:i)-(j<0?99:j))||(+new Date(x.st)-+new Date(y.st))}).map(poster).join('')}</div>${tbaHTML(g)}`:`<div class="rail${g.items.every(p=>p.past)||(mode==='season'&&g.id==='g-winter')?' mini':''}">${g.items.map(poster).join('')}</div>${tbaHTML(g)}`))):`<div class="empty">${tt('По выбранному фильтру программ нет.','No programmes match this filter.')}</div>${tbaHTML(g)}`}${(mode==='season'?g.id==='g-fall':g.id==='g-mun')?ownHTML():''}</section>${mode==='season'&&g.id==='g-winter'?tickHTML():''}`).join('');
  const qv=$('#q')?.value||'';
  $('#navl').innerHTML=groups.map(g=>`<a href="#${g.id}" data-jump="${g.id}" style="--sc:${g.sc}"><i></i>${esc(g.t.replace(' 2026',''))}<sup>${g.items.length}${tbN(g)?`<em> (+${tbN(g)})</em>`:''}</sup></a>`).join('')+`<input type="search" id="q" placeholder="${tt('Город, университет, программа…','City, university, programme…')}" aria-label="${tt('Поиск','Search')}">`;
  const qi=$('#q');qi.value=qv;if(q)qi.focus();
