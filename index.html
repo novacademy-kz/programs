@@ -966,35 +966,37 @@ const LAND=[[0,178.1,-17.5,178.4,-17.3,178.7,-17.6,178.6,-18.1,177.9,-18.3,177.4
 const cv=$('#mcv');
 if(cv){
  const ctx=cv.getContext('2d'),RD=Math.PI/180,L0=60,LA0=0,KX=1,KY=1,v3=(lo,la)=>{lo=((lo-L0+540)%360-180)*KX*RD;la=(la-LA0)*KY*RD;return[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]};
- const vL=(lo,la)=>{let d=((lo-L0+540)%360-180)*KX*RD;la=(la-LA0)*KY*RD;return[Math.cos(la)*Math.cos(d),Math.cos(la)*Math.sin(d),Math.sin(la)]};const rings=LAND.map(r=>{const o=[];o.t=r[0];for(let i=1;i<r.length;i+=2)o.push(vL(r[i],r[i+1]));return o});
+ const vL=(lo,la)=>{let d=((lo-L0+540)%360-180)*KX*RD;la=(la-LA0)*KY*RD;return[Math.cos(la)*Math.cos(d),Math.cos(la)*Math.sin(d),Math.sin(la)]};const rings=LAND.map(r=>{const n=(r.length-1)/2,a=new Float64Array(n*3);let sx=0,sy=0,sz=0;for(let i=0;i<n;i++){const v=vL(r[1+2*i],r[2+2*i]);a[3*i]=v[0];a[3*i+1]=v[1];a[3*i+2]=v[2];sx+=v[0];sy+=v[1];sz+=v[2]}const l=Math.hypot(sx,sy,sz)||1;sx/=l;sy/=l;sz/=l;let mc=1;for(let i=0;i<n;i++){const d=a[3*i]*sx+a[3*i+1]*sy+a[3*i+2]*sz;if(d<mc)mc=d}return{t:r[0],a,n,c:[sx,sy,sz],cr:Math.acos(Math.max(-1,Math.min(1,mc)))}});
  const A3=v3(67.0,48.0);const by={};TR.forEach(p=>{(by[p.code]=by[p.code]||[]).push(p)});
  const routes=Object.entries(by).map(([k,ps])=>{const c=CITY[k];if(!c)return null;const live=ps.filter(p=>!p.past);const s=live.length?live.map(p=>p.s).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b))[0]:'fall';
   const B=v3(c[0],c[1]),d=Math.acos(Math.min(1,A3[0]*B[0]+A3[1]*B[1]+A3[2]*B[2]));
   return{c,B,d,n:ps.length,live:live.length,col:SEAS[s][3],id:(live[0]||ps[0]).id,ph:Math.random(),dur:4+d*2.5}}).filter(Boolean);
  const gc=(a,b,d,t)=>{const s=Math.sin(d),x=Math.sin((1-t)*d)/s,y=Math.sin(t*d)/s;return[x*a[0]+y*b[0],x*a[1]+y*b[1],x*a[2]+y*b[2]]};
- let W=0,H=0,R=0,R0=0,Z=1,cx=0,cy=0,lon=0,lat=GLAT,hit=[],idle=performance.now();const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let GG=null,GR=0,W=0,H=0,R=0,R0=0,Z=1,cx=0,cy=0,lon=0,lat=GLAT,hit=[],idle=performance.now();const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const pr=(p,alt=1)=>{const l=lon*RD,f=lat*RD,x1=p[0]*Math.cos(l)+p[1]*Math.sin(l),y1=-p[0]*Math.sin(l)+p[1]*Math.cos(l),x2=x1*Math.cos(f)+p[2]*Math.sin(f),z2=-x1*Math.sin(f)+p[2]*Math.cos(f);
   const sx=y1*alt,sy=z2*alt;return{x:cx+R*sx,y:cy-R*sy,z:x2,v:x2>0||sx*sx+sy*sy>1}};
  const prL=p=>{const q=pr(p);if(q.z<0){const dx=q.x-cx,dy=q.y-cy,n=Math.hypot(dx,dy)||1;q.x=cx+dx/n*R;q.y=cy+dy/n*R}return q};
- const size=()=>{const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0);R0=Math.min(H*1.02,W*.47);R=R0*Z;cx=W/2;cy=H/2};
+ const size=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0);R0=Math.min(H*1.02,W*.47);R=R0*Z;cx=W/2;cy=H/2;GG=null};
  new ResizeObserver(size).observe(cv);size();
  let t0=performance.now();
- const frame=now=>{const dt=(now-t0)/1000;t0=now;if(!still&&!pts.size&&now-idle>3500)lon-=Math.min(dt,.1)*5;if(!W){requestAnimationFrame(frame);return}
+ let vis=true,loop=false;const kick=()=>{if(!loop){loop=true;t0=performance.now();requestAnimationFrame(frame)}};new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(cv);
+ const frame=now=>{if(!vis){loop=false;return}const dt=(now-t0)/1000;t0=now;if(!still&&!pts.size&&now-idle>3500)lon-=Math.min(dt,.1)*6;if(!W){requestAnimationFrame(frame);return}
   ctx.clearRect(0,0,W,H);
-  const gl=ctx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.25);gl.addColorStop(0,'#5b8cff40');gl.addColorStop(1,'#5b8cff00');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy,R*1.25,0,7);ctx.fill();
-  const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'#24407e');g.addColorStop(1,'#0b1638');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+  if(!GG||GR!==R){GR=R;const gl=ctx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.25);gl.addColorStop(0,'#7fb3c640');gl.addColorStop(1,'#7fb3c600');const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'#24506a');g.addColorStop(1,'#0d2233');GG=[gl,g]}
+  ctx.fillStyle=GG[0];ctx.beginPath();ctx.arc(cx,cy,R*1.25,0,7);ctx.fill();
+  ctx.fillStyle=GG[1];ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
   ctx.strokeStyle='#ffffff14';ctx.lineWidth=1;for(let la=-30;la<=60;la+=15){ctx.beginPath();let st=0;for(let lo=-180;lo<=180;lo+=4){const q=pr(v3(lo,la));if(q.z>0){st?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);st=1}else st=0}ctx.stroke()}for(let lo=-150;lo<=180;lo+=30){ctx.beginPath();let st=0;for(let la=-60;la<=80;la+=4){const q=pr(v3(lo,la));if(q.z>0){st?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);st=1}else st=0}ctx.stroke()}
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();for(const ty of [0,1,2]){ctx.beginPath();for(const r of rings){if(r.t!==ty)continue;r.forEach((p,i)=>{const q=prL(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.closePath()}ctx.fillStyle=ty===2?'#00afca':ty===1?'#5f86d6':'#2e4a85';ctx.fill();ctx.strokeStyle=ty===2?'#fec50c':'#9db9f040';ctx.lineWidth=ty===2?1.4:.5;ctx.stroke()}ctx.restore();
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();const vl=lon*RD,vf=lat*RD,vx=Math.cos(vf)*Math.cos(vl),vy=Math.cos(vf)*Math.sin(vl),vz=Math.sin(vf),P3=[0,0,0];for(const ty of [0,1,2]){ctx.beginPath();for(const r of rings){if(r.t!==ty)continue;const cd=r.c[0]*vx+r.c[1]*vy+r.c[2]*vz;if(cd<-Math.sin(Math.min(r.cr,Math.PI/2))-.02&&r.cr<Math.PI/2)continue;const a=r.a;for(let i=0;i<r.n;i++){P3[0]=a[3*i];P3[1]=a[3*i+1];P3[2]=a[3*i+2];const q=prL(P3);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}ctx.closePath()}ctx.fillStyle=ty===2?'#3fb3c4':ty===1?'#6b8a6f':'#4f6957';ctx.fill();ctx.strokeStyle=ty===2?'#f2c94c':'#13283a55';ctx.lineWidth=ty===2?1.2:.5;ctx.stroke()}ctx.restore();
   hit=[];const small=W<520,boxes=[];{const a=pr(A3);if(a.z>0)boxes.push([a.x+8,a.y-18,56,14])}
   for(const r of routes){const h=.03+.1*r.d/Math.PI;ctx.strokeStyle=r.col;ctx.globalAlpha=r.live?.9:.45;ctx.lineWidth=1.4;ctx.setLineDash([3,4]);ctx.beginPath();let st=0;
    for(let i=0;i<=40;i++){const t=i/40,q=pr(gc(A3,r.B,r.d,t),1+h*Math.sin(Math.PI*t));if(q.v){st?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);st=1}else st=0}ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
    if(r.live){const t=((now/1000)/r.dur+r.ph)%1,q=pr(gc(A3,r.B,r.d,t),1+h*Math.sin(Math.PI*t)),q2=pr(gc(A3,r.B,r.d,Math.min(1,t+.01)),1+h*Math.sin(Math.PI*Math.min(1,t+.01)));
-    if(q.v){const a=Math.atan2(q2.y-q.y,q2.x-q.x);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a);ctx.fillStyle='#fff';ctx.shadowColor='#000a';ctx.shadowBlur=3;ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-4,-4);ctx.lineTo(-2,0);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore()}}
+    if(q.v){const a=Math.atan2(q2.y-q.y,q2.x-q.x);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a);ctx.fillStyle='#fff';ctx.strokeStyle='#0008';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-4,-4);ctx.lineTo(-2,0);ctx.lineTo(-4,4);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
    const p=pr(r.B);if(p.z>0){ctx.fillStyle=r.col+'40';ctx.beginPath();ctx.arc(p.x,p.y,7,0,7);ctx.fill();ctx.fillStyle=r.col;ctx.beginPath();ctx.arc(p.x,p.y,3.2,0,7);ctx.fill();hit.push([p.x,p.y,r.id]);
     if(!small){ctx.font='600 11px Onest,sans-serif';const tx=`${r.c[2]} · ${r.n}`,tw=ctx.measureText(tx).width;let lx=p.x+7;if(lx+tw>W-2)lx=p.x-7-tw;const ly=Math.max(12,p.y-6),bx=[lx,ly-10,tw,13];if(!boxes.some(o=>bx[0]<o[0]+o[2]&&o[0]<bx[0]+tw&&bx[1]<o[1]+o[3]&&o[1]<bx[1]+13)){boxes.push(bx);ctx.fillStyle='#e9eaf3';ctx.fillText(tx,lx,ly)}}}}
   const a=pr(A3);if(a.z>0){ctx.fillStyle='#ff5a3644';ctx.beginPath();ctx.arc(a.x,a.y,10,0,7);ctx.fill();ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.arc(a.x,a.y,4.5,0,7);ctx.fill();ctx.font='800 12px Nunito,sans-serif';ctx.fillStyle='#fff';ctx.fillText('KZ',Math.min(a.x+8,W-60),a.y-8)}
   requestAnimationFrame(frame)};
- requestAnimationFrame(frame);
+ kick();
  /* drag to rotate, pinch / ctrl+wheel / buttons to zoom */
  const setZ=z=>{Z=Math.max(.8,Math.min(2.6,z));R=R0*Z};const clampV=()=>{lat=Math.max(-60,Math.min(60,lat))};
  const pts=new Map();let moved=0,pinch0=0,z0=1;
