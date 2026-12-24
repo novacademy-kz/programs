@@ -729,7 +729,9 @@ html{overflow-x:clip}
 .cmg u{position:absolute;top:2px;bottom:0;width:1px;background:color-mix(in srgb,var(--c) 26%,transparent)}
 .cr{position:relative;display:block;width:100%;height:25px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink)}.cr span{position:absolute;top:0;line-height:25px;white-space:nowrap;font-size:13px;font-weight:600}
 .cr u{position:absolute;top:3px;height:19px;border-radius:10px;background:var(--c);color:#fff;font:700 11px/19px Onest,sans-serif;text-align:center;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}.cr:hover span{text-decoration:underline;text-underline-offset:3px}.cr:focus-visible{outline:2px solid var(--c);border-radius:8px}
-:root[data-theme=dark] .cmh b{color:var(--ink)}
+.cd{display:flex;align-items:center;gap:9px;margin-top:5px;color:var(--c);pointer-events:none}.cd b{font:900 25px/1 Nunito,Onest,sans-serif;font-variant-numeric:tabular-nums}.cd span{font-size:13px;font-weight:600;line-height:1.25}
+@media(min-width:900px){.calb.fl .cd{position:absolute;left:16px;bottom:13px;margin:0;gap:11px}.calb.fl .cd b{font-size:46px;line-height:.9}.calb.fl .cd span{width:min-content;min-width:7.4em;font-size:14px}}
+:root[data-theme=dark] .cmh b,:root[data-theme=dark] .cd{color:var(--ink)}
 @media(max-width:600px){.calb{padding:8px 11px 9px;margin-bottom:16px}.cr{height:27px}.cr span{font-size:12.5px;line-height:27px}.cr u{top:4px;font-size:10.5px}}
 </style>
 </head>
@@ -1259,7 +1261,7 @@ function calHTML(items){const L=items.filter(p=>!p.local&&!p.priv&&!p.past&&p.sd
  const day=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),lo=L[0].sd,hi=L.reduce((m,p)=>p.ed>m?p.ed:m,L[0].ed),one=lo.getMonth()===hi.getMonth();
  const a=one?new Date(lo.getFullYear(),lo.getMonth(),1):day(lo,-2),b=one?new Date(lo.getFullYear(),lo.getMonth()+1,0):day(hi,2),N=dd(b,a)+1,pc=d=>dd(d,a)/N*100;let g='',m='';
  for(let i=0;i<N;i++){const d=day(a,i);if(d.getDate()===1||!i){m+=`<b style="left:${pc(d)}%${i?';padding-left:6px':''}">${MN[d.getMonth()]}</b>`;if(i)g+=`<u style="left:${pc(d)}%"></u>`}}
- return `<div class="calb ${L[0].s}" role="group" aria-label="${tt('Календарь поездок','Travel calendar')}"><div class="cm"><div class="cmg">${g}</div><div class="cmh">${m}</div>${L.map(p=>{const l=pc(p.sd),w=pc(p.ed)-l+100/N,r=l>100-l-w;return `<button class="cr" data-id="${p.id}" aria-label="${esc(p.t)}, ${esc(when(p))}"><span style="${r?`right:calc(${100-l}% + 7px)`:`left:calc(${l+w}% + 7px)`}">${esc(SH[p.id]||p.t)}</span><u style="left:${l}%;width:${w}%">${p.sd.getDate()}–${p.ed.getDate()}</u></button>`}).join('')}</div></div>`}
+ return `<div class="calb ${L[0].s}${L.length>4?' fl':''}" role="group" aria-label="${tt('Календарь поездок','Travel calendar')}"><div class="cm"><div class="cmg">${g}</div><div class="cmh">${m}</div>${L.map(p=>{const l=pc(p.sd),w=pc(p.ed)-l+100/N,r=l>100-l-w;return `<button class="cr" data-id="${p.id}" aria-label="${esc(p.t)}, ${esc(when(p))}"><span style="${r?`right:calc(${100-l}% + 7px)`:`left:calc(${l+w}% + 7px)`}">${esc(SH[p.id]||p.t)}</span><u style="left:${l}%;width:${w}%">${p.sd.getDate()}–${p.ed.getDate()}</u></button>`}).join('')}</div>${L[0].left>0?`<div class="cd"><b>${L[0].left}</b><span>${EN?(L[0].left===1?'day':'days')+' to the first departure':pl(L[0].left,['день','дня','дней'])+' до первого вылета'}</span></div>`:''}</div>`}
 render();galInit();/* --- sticky tape state --- */
 (function(){const nav=document.querySelector('.nav');let raf=0;
  const upd=()=>{raf=0;const h=nav?nav.offsetHeight:0;document.documentElement.style.setProperty('--navh',h+'px');const t=document.querySelector('.tape');if(t)t.classList.toggle('stuck',t.getBoundingClientRect().top<=h+1)};
